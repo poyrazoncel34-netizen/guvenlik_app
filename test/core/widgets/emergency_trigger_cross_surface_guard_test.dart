@@ -220,9 +220,10 @@ void main() {
     await harness.drainHostTimers(tester);
   });
 
-  testWidgets('a rejected quick-access trigger releases the shared guard', (
-    tester,
-  ) async {
+  // Panic is free (owner decision, 2026-12-12): a never-subscribed install is
+  // no longer refused, so the guard must be released by the countdown closing.
+  testWidgets('a never-subscribed quick-access trigger opens the free SOS '
+      'countdown, and closing it releases the shared guard', (tester) async {
     final provider = harness.ParkedSubscriptionProvider(
       const SubscriptionAccessState.uninitialized(),
     );
@@ -232,7 +233,12 @@ void main() {
       provider: provider,
       observer: harness.PushCounter(),
     );
-    await state.triggerPanicForTest();
+    unawaited(state.triggerPanicForTest());
+    await harness.settle(tester);
+    expect(find.text('STUB_COUNTDOWN'), findsOneWidget);
+    expect(PanicCountdownGuard.isHeld, isTrue);
+
+    rootNavigatorKey.currentState!.pop();
     await harness.settle(tester);
     expect(PanicCountdownGuard.isHeld, isFalse);
     await harness.drainHostTimers(tester);

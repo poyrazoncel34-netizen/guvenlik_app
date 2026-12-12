@@ -245,9 +245,10 @@ class _PanicButtonState extends State<PanicButton>
         PremiumFeature.panic,
       );
       if (!mounted) return;
-      final entitlementDecision = context
-          .read<SubscriptionProvider>()
-          .entitlementDecision;
+      final entitlementDecision = SubscriptionGate.decisionFor(
+        context.read<SubscriptionProvider>().access,
+        PremiumFeature.panic,
+      );
       if (!allowed || entitlementDecision != EntitlementDecision.authorized) {
         if (entitlementDecision == EntitlementDecision.unknown) {
           ScaffoldMessenger.of(context).showSnackBar(
@@ -390,10 +391,13 @@ class _PanicButtonState extends State<PanicButton>
 
   @override
   Widget build(BuildContext context) {
-    // The EMERGENCY authorization, not the commercial one: this control follows
-    // the unbounded offline policy, so a subscriber whose store call is failing
-    // must still see an armed button (R2-04).
-    final isPro = context.watch<SubscriptionProvider>().canUseEmergencyFeature;
+    // The ONE authorization rule (free panic included), which for a paid
+    // feature is the EMERGENCY policy: a subscriber whose store call is
+    // failing must still see an armed button (R2-04).
+    final isPro = SubscriptionGate.isAuthorized(
+      context.watch<SubscriptionProvider>().access,
+      PremiumFeature.panic,
+    );
     final size = MediaQuery.sizeOf(context);
     final shortSide = size.shortestSide;
     // Scale button to ~38% of shortest side, clamped

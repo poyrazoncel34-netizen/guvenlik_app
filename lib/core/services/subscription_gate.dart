@@ -7,6 +7,7 @@ import 'package:provider/provider.dart';
 import '../constants/feature_access_matrix.dart';
 import '../navigation/app_navigator.dart';
 import 'app_lifecycle_handler.dart';
+import 'emergency_session_contract.dart';
 import 'subscription_access_state.dart';
 import '../../presentation/providers/subscription_provider.dart';
 import '../../screens/subscription/paywall_screen.dart';
@@ -74,6 +75,16 @@ class SubscriptionGate {
         ? access.canUsePaidSafetyFeature
         : access.canUseNonEmergencyPaidFeature;
   }
+
+  /// The decision a safety session of [feature] is armed with. A free feature
+  /// is authorized by definition, whatever the store says right now; a paid
+  /// one carries the subscription's own decision.
+  static EntitlementDecision decisionFor(
+    SubscriptionAccessState access,
+    PremiumFeature feature,
+  ) => isFreeFeature(feature)
+      ? EntitlementDecision.authorized
+      : access.entitlementDecision;
 
   static Future<bool> ensureAccess(
     BuildContext context,

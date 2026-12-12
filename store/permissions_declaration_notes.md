@@ -79,7 +79,7 @@ If Play review requests a demo, record on a physical test device:
 
 1. First launch and legal/PIN setup.
 2. Emergency contact add flow and KVKK contact notice.
-3. Panic/SOS Pro flow with confirmation/countdown and `ACTION_DIAL` fallback if direct call is denied.
+3. Panic/SOS flow (free) with confirmation/countdown and `ACTION_DIAL` fallback if direct call is denied.
 4. Safe Walk/check-in start and degraded reliability messaging.
 5. Settings -> data export and data deletion.
 

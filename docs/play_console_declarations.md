@@ -123,14 +123,14 @@ Be accurate and conservative in Play Console:
 
 ## App Access / Reviewer Notes
 
-Panic/SOS is a KoruBeni Pro feature.
+Panic/SOS is free for every user. Check-In, Safe Walk and the volume trigger are KoruBeni Pro features.
 
-The free plan includes basic app access, immediate fake call, siren, emergency contact management, basic display name, map/location view where permission is granted, and legal/settings access.
+The free plan includes basic app access, the Panic/SOS button, immediate fake call, siren, emergency contact management, basic display name, map/location view where permission is granted, and legal/settings access.
 
 Reviewer path:
 
 ```text
-Home -> locked Pro Panic/SOS button -> Paywall/test purchase -> Pro entitlement active -> Home -> Panic/SOS button -> long press -> emergency countdown.
+Home -> Panic/SOS button -> long press -> emergency countdown (free, no purchase needed). Pro: Settings -> KoruBeni Pro -> test purchase -> Check-In / Safe Walk unlocked.
 ```
 
 Testing instructions:
@@ -138,9 +138,9 @@ Testing instructions:
 ```text
 Use a Google Play license tester account or internal/closed test track account.
 Install the Play internal/closed testing build.
-Open the paywall from the locked Panic/SOS button or Settings -> KoruBeni Pro.
+Open the paywall from Settings -> KoruBeni Pro or a locked Check-In / Safe Walk control.
 Complete sandbox/test purchase for the configured monthly or annual plan.
-Return to Home and verify the Panic/SOS button shows active Pro copy before long press.
+Return to Home and verify Check-In and Safe Walk are no longer locked.
 ```
 
 Manual fields still needed:

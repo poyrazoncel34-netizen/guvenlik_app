@@ -405,7 +405,10 @@ class EmergencyTriggerHostState extends State<EmergencyTriggerHost>
           debugPrint('EmergencyTriggerHost: acknowledgement haptic failed');
         }),
       );
-      final decision = access.entitlementDecision;
+      final decision = SubscriptionGate.decisionFor(
+        access,
+        PremiumFeature.panic,
+      );
       final root = navigator;
       // The SHARED guard is taken here, at the push, and never across an
       // await: the in-app PanicButton opens its countdown through its own

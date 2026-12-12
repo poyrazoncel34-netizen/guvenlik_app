@@ -46,7 +46,8 @@ class _RealTrAssetLoader extends AssetLoader {
 
 String trCopy(String key) =>
     (jsonDecode(File('assets/translations/tr-TR.json').readAsStringSync())
-        as Map<String, dynamic>)[key] as String;
+            as Map<String, dynamic>)[key]
+        as String;
 
 /// A provider whose entitlement resolution is parked until the test releases
 /// it. This reproduces the real window: `_resolveAccessBounded` awaits the
@@ -292,8 +293,11 @@ void main() {
       await drainHostTimers(tester);
     });
 
-    testWidgets('a rejected trigger does not latch the guard', (tester) async {
-      // Never-subscribed: rejected, and the guard must still release.
+    testWidgets('a never-subscribed trigger opens the free SOS countdown and '
+        'does not latch the guard', (tester) async {
+      // Panic is free (owner decision, 2026-12-12): never-subscribed is no
+      // longer rejected. The guard must still release once the countdown is
+      // closed, so a second trigger is evaluated again.
       final provider = ParkedSubscriptionProvider(
         const SubscriptionAccessState.uninitialized(),
       );
@@ -305,107 +309,65 @@ void main() {
       );
 
       provider.gate.complete();
-      await state.triggerPanicForTest();
+      unawaited(state.triggerPanicForTest());
       await settle(tester);
-      expect(observer.pushed, isEmpty, reason: 'no countdown for a non-holder');
+      expect(observer.pushed, hasLength(1));
+      rootNavigatorKey.currentState!.pop();
+      await settle(tester);
 
-      // A second attempt must still be evaluated, not swallowed by a stuck
-      // guard.
       final before = provider.resolveCalls;
-      await state.triggerPanicForTest();
+      observer.pushed.clear();
+      unawaited(state.triggerPanicForTest());
       await settle(tester);
       expect(provider.resolveCalls, greaterThan(before));
+      expect(observer.pushed, hasLength(1));
+      rootNavigatorKey.currentState!.pop();
+      await settle(tester);
       await drainHostTimers(tester);
     });
   });
 
-  group('R2-03: a refused quick-access press explains itself', () {
-    testWidgets('an unresolved entitlement produces a visible, readable '
-        'message instead of silence', (tester) async {
-      final provider = ParkedSubscriptionProvider(
-        // Unresolved: not confirmed free, so the paywall is NOT the answer.
-        const SubscriptionAccessState(
-          status: SubscriptionAccessStatus.unavailable,
-        ),
-      );
-      final observer = PushCounter();
-      final state = await pumpHost(
-        tester,
-        provider: provider,
-        observer: observer,
-      );
-      expect(provider.access.canUsePaidSafetyFeature, isFalse);
+  // R2-03 made a REFUSED quick-access press explain itself. Panic is now free
+  // (owner decision, 2026-12-12), so an unresolved store answer is no longer a
+  // refusal on this path at all. The shared refusal surface itself is still
+  // pinned below (source test) and exercised for a paid safety feature in
+  // subscription_gate_unverified_test.dart; reverting the free-panic commit
+  // restores the three behavioural R2-03 tests that stood here.
+  group(
+    'R2-03 under free panic: nothing stands between press and countdown',
+    () {
+      testWidgets('an unresolved store answer opens the countdown, with no '
+          'refusal message', (tester) async {
+        final provider = ParkedSubscriptionProvider(
+          const SubscriptionAccessState(
+            status: SubscriptionAccessStatus.unavailable,
+          ),
+        );
+        final observer = PushCounter();
+        final state = await pumpHost(
+          tester,
+          provider: provider,
+          observer: observer,
+        );
+        expect(provider.access.canUsePaidSafetyFeature, isFalse);
 
-      provider.gate.complete();
-      await state.triggerPanicForTest();
-      await settle(tester);
+        provider.gate.complete();
+        unawaited(state.triggerPanicForTest());
+        await settle(tester);
 
-      expect(find.byType(SnackBar), findsOneWidget);
-      expect(
-        find.text(trCopy('subscription_entitlement_unverified')),
-        findsOneWidget,
-        reason:
-            'the refusal must be stated in real localized copy, not a raw key '
-            'and not silence',
-      );
-      // Never a countdown, never a claim that the emergency ran.
-      expect(find.text('STUB_COUNTDOWN'), findsNothing);
-      expect(observer.pushed, isEmpty);
-      await drainHostTimers(tester);
-    });
-
-    testWidgets('the refusal is announced to screen readers', (tester) async {
-      final handle = tester.ensureSemantics();
-      final provider = ParkedSubscriptionProvider(
-        const SubscriptionAccessState(
-          status: SubscriptionAccessStatus.unavailable,
-        ),
-      );
-      final state = await pumpHost(
-        tester,
-        provider: provider,
-        observer: PushCounter(),
-      );
-      provider.gate.complete();
-      await state.triggerPanicForTest();
-      await settle(tester);
-
-      expect(
-        find.bySemanticsLabel(trCopy('subscription_entitlement_unverified')),
-        findsOneWidget,
-      );
-      handle.dispose();
-      await drainHostTimers(tester);
-    });
-
-    testWidgets('rapid refused presses do not flood the screen with messages', (
-      tester,
-    ) async {
-      final provider = ParkedSubscriptionProvider(
-        const SubscriptionAccessState(
-          status: SubscriptionAccessStatus.unavailable,
-        ),
-      );
-      final state = await pumpHost(
-        tester,
-        provider: provider,
-        observer: PushCounter(),
-      );
-
-      provider.gate.complete();
-      for (var i = 0; i < 5; i++) {
-        await state.triggerPanicForTest();
-      }
-      await settle(tester);
-
-      expect(
-        find.byType(SnackBar),
-        findsOneWidget,
-        reason: 'five refusals must not stack five SnackBars',
-      );
-      await drainHostTimers(tester);
-    });
-  });
+        expect(find.byType(SnackBar), findsNothing);
+        expect(
+          find.text(trCopy('subscription_entitlement_unverified')),
+          findsNothing,
+        );
+        expect(find.text('STUB_COUNTDOWN'), findsOneWidget);
+        expect(observer.pushed, hasLength(1));
+        rootNavigatorKey.currentState!.pop();
+        await settle(tester);
+        await drainHostTimers(tester);
+      });
+    },
+  );
 
   group('R2-02: the entry points really do share this path', () {
     // The test seam above is only trustworthy if the production triggers route

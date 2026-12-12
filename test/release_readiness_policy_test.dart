@@ -294,15 +294,19 @@ void main() {
       },
     );
 
-    test('store listing says panic SOS is Pro-only', () {
+    test('store listing says panic SOS is free and names what Pro adds', () {
       final listing = File('store/play_store_listing_tr.md').readAsStringSync();
       expect(listing, contains('Panik/SOS'));
       expect(listing, contains('KoruBeni Pro'));
-      expect(listing, isNot(contains('ücretsiz SOS')));
+      expect(
+        listing,
+        isNot(contains('panik akışı KoruBeni Pro ile açılır')),
+        reason: 'panic is free; the listing must not sell it as Pro',
+      );
     });
 
-    test('FeatureAccessMatrix keeps panic Pro and contacts/siren free', () {
-      expect(FeatureAccessMatrix.entries[PremiumFeature.panic]!.isPro, isTrue);
+    test('FeatureAccessMatrix keeps panic, contacts and siren free', () {
+      expect(FeatureAccessMatrix.entries[PremiumFeature.panic]!.isFree, isTrue);
       expect(
         FeatureAccessMatrix.entries[PremiumFeature.contacts]!.isFree,
         isTrue,

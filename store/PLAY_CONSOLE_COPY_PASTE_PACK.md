@@ -73,7 +73,7 @@ KoruBeni: Panik Butonu, Siren
 **Short description**
 
 ```text
-Ücretsiz sahte çağrı, siren ve prova. Pro ile panik, check-in, güvenli yürüyüş.
+Ücretsiz panik butonu, sahte çağrı, siren. Pro ile check-in ve güvenli yürüyüş.
 ```
 
 **Full description**
@@ -81,11 +81,14 @@ KoruBeni: Panik Butonu, Siren
 ```text
 KoruBeni, konum durumunuzu görmenize, cihaz içi sahte çağrı simülasyonu çalıştırmanıza ve Pro abonelikle ek kişisel güvenlik araçlarını kullanmanıza yardımcı olan bir Android uygulamasıdır.
 
-KoruBeni ücretsiz temel güvenlik araçları sunar. Panik/SOS, güvenli yürüyüş, check-in ve ses tuşu tetikleyici KoruBeni Pro ile kullanılabilir.
+KoruBeni'nin Panik/SOS butonu ve temel güvenlik araçları ücretsizdir. Güvenli yürüyüş, check-in ve ses tuşu tetikleyici KoruBeni Pro ile kullanılabilir.
 
 ⚠️ ÖNEMLİ: KoruBeni bağımsız bir uygulamadır, kamu kurumlarına bağlı değildir; resmi bir acil servis değildir ve 112'nin yerine geçmez. Gerçek bir acil durumda lütfen önce 112'yi arayın. KoruBeni yalnızca tamamlayıcı bir araçtır ve fiziksel koruma sağlamaz.
 
 ★ ÜCRETSİZ ÖZELLİKLER ★
+
+◉ Panik/SOS Butonu
+Uzun basarak panik akışını başlatın. 10 saniyelik geri sayım yanlışlıkla tetiklemeyi önler; PIN ile iptal edebilirsiniz. Panik akışı herkes için ücretsizdir; önce Test Modu ile prova edebilirsiniz.
 
 ◉ Harita
 Konum alınabilirse uygulama içinde gösterin; alınamazsa açık hata durumu görün.
@@ -104,9 +107,6 @@ Güvenlik geçmişi/plan notu ve gerçek arama yapmayan Test Modu ücretsizdir. 
 
 ★ KORUBENİ PRO İLE AÇILAN ÖZELLİKLER ★
 
-◉ Panik/SOS Butonu
-KoruBeni Pro ile uzun basarak panik akışını başlatın. 10 saniyelik geri sayım ile yanlışlıkla tetiklemeyi önleyin. Bu özellik ücretsiz planda çalışmaz.
-
 ◉ Güvenli Yürüyüş
 Gece veya güvensiz ortamlarda yardımcı check-in oturumu başlatın. Arka plan davranışı Android ayarlarına bağlıdır.
 
@@ -114,7 +114,7 @@ Gece veya güvensiz ortamlarda yardımcı check-in oturumu başlatın. Arka plan
 Belirlediğiniz süre sonunda kontrol akışı başlatan yardımcı check-in oturumları kullanın.
 
 ◉ Ses Tuşu Tetikleyici
-Uygulama açıkken ses tuşuna art arda basarak Pro panik akışını tetikleyin.
+Uygulama açıkken ses tuşuna art arda basarak panik akışını tetikleyin.
 
 KoruBeni Pro isteğe bağlı bir aboneliktir. Satın alma, yenileme, iptal ve geri yükleme işlemleri Google Play üzerinden yönetilir.
 
@@ -153,16 +153,19 @@ Kept here only so the English copy stays in sync with TR when the English Play l
 KoruBeni - Personal Safety
 
 Short description:
-Panic/SOS requires Pro; location, fake call, and siren are free.
+Free panic button, fake call and siren. Pro adds check-in and Safe Walk.
 
 Full description:
 KoruBeni is an Android personal safety app that helps you view location status, run an on-device fake call simulation, and use additional safety tools with an optional Pro subscription.
 
-KoruBeni offers free basic safety tools. Panic/SOS, Safe Walk, check-in, and the volume-button trigger are available with KoruBeni Pro.
+KoruBeni's Panic/SOS button and basic safety tools are free. Safe Walk, check-in, and the volume-button trigger are available with KoruBeni Pro.
 
 ⚠️ IMPORTANT: KoruBeni is not an official emergency service and does not replace 112 (or your local emergency number). In a real emergency, please call your local emergency number first. KoruBeni is only a complementary tool and does not provide physical protection.
 
 ★ FREE FEATURES ★
+
+◉ Panic/SOS Button
+Hold to start the panic flow. A 10-second countdown helps prevent accidental activation. The panic flow is free for everyone.
 
 ◉ Map
 Show your current location when available; show a clear unavailable state when it cannot be acquired.
@@ -181,9 +184,6 @@ Local history/plan notes and rehearsal are free. Rehearsal makes no real call an
 
 ★ UNLOCKED WITH KORUBENI PRO ★
 
-◉ Panic/SOS Button
-With KoruBeni Pro, hold to start the panic flow. A 10-second countdown helps prevent accidental activation. This feature does not work on the free plan.
-
 ◉ Safe Walk
 Start a helper check-in session during night or unsafe situations. Background behavior depends on Android settings.
 
@@ -191,7 +191,7 @@ Start a helper check-in session during night or unsafe situations. Background be
 Use timed check-in sessions that start a follow-up flow when the timer expires.
 
 ◉ Volume Trigger
-While the app is open, press the volume button repeatedly to trigger the Pro panic flow.
+While the app is open, press the volume button repeatedly to trigger the panic flow.
 
 KoruBeni Pro is optional. Purchases, renewals, cancellations, and restore operations are managed through Google Play.
 
@@ -505,16 +505,16 @@ Intended for adults / 18+. Do not enter Designed for Families unless the product
 No login or test account is required for basic app access. The app has no account system or developer authentication backend.
 ```
 
-**Panic/SOS is Pro-only**
+**Panic/SOS is free**
 
 ```text
-Panic/SOS is a KoruBeni Pro feature.
+Panic/SOS is free for every user; no purchase is needed to reach it.
 ```
 
 **Free plan access**
 
 ```text
-The free plan includes basic app access, immediate fake call, siren, emergency contact management, basic display name, map/location view where permission is granted, and legal/settings access.
+The free plan includes basic app access, the Panic/SOS button, immediate fake call, siren, emergency contact management, basic display name, map/location view where permission is granted, and legal/settings access.
 ```
 
 **Test path for Pro via license tester**
@@ -522,10 +522,10 @@ The free plan includes basic app access, immediate fake call, siren, emergency c
 ```text
 Use a Google Play license tester account or internal test track account.
 Install the Play/internal testing build.
-Open the paywall from the locked panic/SOS button or Settings -> KoruBeni Pro.
+Open the paywall from Settings -> KoruBeni Pro or a locked Check-In / Safe Walk control.
 Complete a sandbox/test purchase for the configured monthly or annual plan.
 The test purchase is sandboxed via license testing and produces no real charge.
-Return to Home and verify the panic/SOS button shows active Pro copy before long press.
+Return to Home and verify Check-In and Safe Walk are no longer locked.
 ```
 
 Operator note (NEEDS_OPERATOR_ACTION): the reviewer's Google account must be added
@@ -535,7 +535,7 @@ purchase path above will produce a real charge prompt instead of a test purchase
 **Panic/SOS reviewer path**
 
 ```text
-Home -> locked Pro panic/SOS button -> Paywall/test purchase -> Pro entitlement active -> Home -> panic/SOS button -> long press -> emergency countdown.
+Home -> panic/SOS button -> long press -> emergency countdown (free, no purchase needed).
 ```
 
 **Fake call is simulated, not real telephony**
@@ -591,7 +591,7 @@ These technical IDs are for operator parity review, not customer-facing listing 
 | emergencyContactSelect | FREE |
 | testMode | FREE |
 | timeline | FREE |
-| panic | PRO |
+| panic | FREE |
 | safeWalk | PRO |
 | checkIn | PRO |
 | volumeTrigger | PRO |

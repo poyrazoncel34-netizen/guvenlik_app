@@ -9,6 +9,7 @@ import 'package:guvenlik_app/core/security/secure_storage.dart';
 import 'package:guvenlik_app/core/services/contact_service.dart';
 import 'package:guvenlik_app/core/services/emergency_session_contract.dart';
 import 'package:guvenlik_app/core/services/local_database_service.dart';
+import 'package:guvenlik_app/core/services/panic_countdown_guard.dart';
 import 'package:guvenlik_app/core/services/subscription_access_state.dart';
 import 'package:guvenlik_app/core/utils/panic_hold_gate.dart';
 import 'package:guvenlik_app/domain/repositories/contacts_repository.dart';
@@ -181,6 +182,9 @@ void main() {
       'warning_panic_shown': true,
     });
     await serviceLocator.reset();
+    // Process-wide: a test that tears its tree down with a countdown still
+    // open never completes that route, so the guard would leak into the next.
+    PanicCountdownGuard.resetForTesting();
     secure = FakeSecureStorage();
     db = FakeLocalDatabaseService();
     serviceLocator.registerSingleton<SecureStorage>(secure);
@@ -279,40 +283,48 @@ void main() {
   final verifiedPro = const SubscriptionAccessState.uninitialized()
       .markVerified(isPro: true);
 
-  testWidgets('an unresolvable entitlement refuses the press, visibly', (
-    tester,
-  ) async {
-    // This is the state a paying user lands in when the store cannot be
-    // reached. The refusal must happen AND must be visible: an unexplained
-    // no-op is indistinguishable from a crash to someone about to need it.
-    await seedCallableContact(tester);
-    await pumpButton(
-      tester,
+  // Panic is free for everyone (owner decision, 2026-12-12). A store that
+  // cannot be reached, or has not answered yet on a cold start, used to refuse
+  // the SOS press; it must now never stand between the user and the call.
+  for (final (label, state) in [
+    (
+      'an unresolvable store answer',
       const SubscriptionAccessState(
         status: SubscriptionAccessStatus.unavailable,
       ),
-    );
+    ),
+    (
+      'a cold start with no store answer',
+      const SubscriptionAccessState.uninitialized(),
+    ),
+  ]) {
+    testWidgets('panic is free: $label does not block the SOS press', (
+      tester,
+    ) async {
+      const primary = EmergencyContact(
+        name: 'Acil Kisi',
+        phone: '+905551112233',
+        isPrimary: true,
+      );
+      await seedCallableContact(tester);
+      serviceLocator.registerSingleton<ContactsRepository>(
+        const _ContactsRepository(primary),
+      );
+      final observer = _PushObserver();
+      await pumpButton(tester, state, observer: observer);
 
-    await holdPastGate(tester);
+      await holdPastGate(tester);
 
-    expect(find.byType(CountdownScreen), findsNothing);
-    expect(find.byType(SnackBar), findsOneWidget);
-    // Localization is not initialized in widget tests, so `.tr()` yields the key.
-    // Asserting the exact key proves WHICH gate refused.
-    expect(find.text('subscription_entitlement_unverified'), findsOneWidget);
-  });
-
-  testWidgets('a cold start with no entitlement answer stays fail-closed', (
-    tester,
-  ) async {
-    await seedCallableContact(tester);
-    await pumpButton(tester, const SubscriptionAccessState.uninitialized());
-
-    await holdPastGate(tester);
-
-    expect(find.byType(CountdownScreen), findsNothing);
-    expect(find.byType(SnackBar), findsOneWidget);
-  });
+      // Localization is not initialized in widget tests, so `.tr()` yields
+      // the key: neither entitlement refusal may appear.
+      expect(find.text('subscription_entitlement_unverified'), findsNothing);
+      expect(find.text('safety_session_entitlement_unverified'), findsNothing);
+      expect(observer.countdownPushes, 1);
+      expect(find.byType(CountdownScreen), findsOneWidget);
+      await tester.pumpWidget(const SizedBox.shrink());
+      await tester.pump();
+    });
+  }
 
   testWidgets('a press released before the 3s gate does not arm', (
     tester,
@@ -369,15 +381,15 @@ void main() {
   });
 
   testWidgets(
-    'PNK-14 verified free access renders the locked production state',
+    'PNK-14 verified free access renders the ready SOS state (panic is free)',
     (tester) async {
       final verifiedFree = const SubscriptionAccessState.uninitialized()
           .markVerified(isPro: false);
       await pumpButton(tester, verifiedFree);
 
-      expect(find.text('panic_button_locked_title'), findsOneWidget);
-      expect(find.text('panic_button_locked_subtitle'), findsOneWidget);
-      expect(find.text('subscription_badge_pro'), findsOneWidget);
+      expect(find.text('panic_button_hold_title'), findsOneWidget);
+      expect(find.text('panic_button_locked_title'), findsNothing);
+      expect(find.text('subscription_badge_pro'), findsNothing);
       expect(find.text('panic_button_armed_title'), findsNothing);
     },
   );
@@ -502,6 +514,10 @@ void main() {
       );
 
       for (var press = 0; press < 5; press++) {
+        // Panic is free, so nothing waits on the store: the first completed
+        // hold can open the countdown at once, after which the button is
+        // covered and there is nothing left to press.
+        if (find.byType(PanicButton).evaluate().isEmpty) break;
         final gesture = await tester.startGesture(
           tester.getCenter(find.byType(PanicButton)),
         );
@@ -515,8 +531,8 @@ void main() {
 
       expect(
         delayedProvider.resolveCount,
-        2,
-        reason: 'route guard async yetki sınırından önce sahiplenilmeli',
+        0,
+        reason: 'ücretsiz panik mağaza cevabını hiç beklememeli',
       );
       delayedProvider.armBoundary.complete(verifiedPro);
       for (var i = 0; i < 10; i++) {

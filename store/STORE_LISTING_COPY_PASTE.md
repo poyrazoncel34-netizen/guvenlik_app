@@ -23,7 +23,7 @@ KoruBeni: Panik Butonu, Siren
 
 **Short description (80 karakter):**
 ```
-Ücretsiz sahte çağrı, siren ve prova. Pro ile panik, check-in, güvenli yürüyüş.
+Ücretsiz panik butonu, sahte çağrı, siren. Pro ile check-in ve güvenli yürüyüş.
 ```
 
 **Full description:** [Canonical Console package](PLAY_CONSOLE_COPY_PASTE_PACK.md) bölüm 2.

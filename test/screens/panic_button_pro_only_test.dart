@@ -14,17 +14,12 @@ void main() {
       expect(source, contains('panic_button_locked_title'));
       expect(source, contains('panic_button_locked_subtitle'));
       expect(source, contains('subscription_badge_pro'));
-      // Deliberately the EMERGENCY getter, not the commercial `isPro`: this
-      // control follows the unbounded offline policy, so a subscriber whose
-      // store call is failing must still see an armed button. Reading `isPro`
-      // here would lock the SOS button for a user the gate would authorize
-      // (INDEPENDENT_REVIEW_ROUND_2.md R2-04).
-      expect(
-        source,
-        contains(
-          'context.watch<SubscriptionProvider>().canUseEmergencyFeature',
-        ),
-      );
+      // The ONE authorization rule, not the commercial `isPro`. Panic is free
+      // today, so it always reads authorized; if it goes back to Pro the same
+      // call follows the unbounded EMERGENCY policy, so a subscriber whose
+      // store call is failing still sees an armed button (R2-04).
+      expect(source, contains('context.watch<SubscriptionProvider>().access'));
+      expect(source, contains('SubscriptionGate.isAuthorized('));
       expect(
         source,
         isNot(contains('context.watch<SubscriptionProvider>().isPro')),

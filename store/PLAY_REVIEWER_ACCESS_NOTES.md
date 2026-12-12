@@ -7,8 +7,9 @@ kapatmak: incelemeci uygulamayi acip **calistiramadigi veya goremedigi** icin
 
 Bu risk KoruBeni'de uc bagimsiz nedenin ust uste binmesinden dogar:
 
-1. **Panik/SOS Pro'nun arkasinda.** Incelemeci uygulamanin mansetteki
-   ozelligine satin alma yapmadan ulasamaz.
+1. **Check-In / Guvenli Yuruyus Pro'nun arkasinda.** Panik/SOS artik
+   herkese ucretsiz; incelemeci mansetteki ozelligi satin almadan dener,
+   ama Pro ozellikler icin yine test satin almasi gerekir.
 2. **Release build'de `FLAG_SECURE` acik** (MainActivity, duress modeli geregi).
    Ekran cihazda tamamen gorunur ama ekran goruntusu / ekran kaydi siyah cikar;
    Pre-launch report gorselleri de siyah gelir.
@@ -62,9 +63,10 @@ Hesap, giris veya gelistirici sunucusu gerekmez. Uygulama offline-first calisir.
 - Fake incoming call       (home: Sahte Arama)
 - Siren                    (home: Siren)
 - Emergency contacts       (tab: Kisiler)
+- Panic/SOS button         (home: hold 3 seconds, 10-second countdown)
 
 --- PAID FEATURES / UCRETLI OZELLIKLER ---
-Panic/SOS, Safe Walk, Check-in and Volume trigger require the optional
+Safe Walk, Check-in and Volume trigger require the optional
 "KoruBeni Pro" subscription. To evaluate them without a
 real charge, redeem this promo code on the paywall screen:
     <PROMO_CODE>
