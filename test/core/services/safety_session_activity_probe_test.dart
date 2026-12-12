@@ -7,6 +7,10 @@ import 'package:shared_preferences/shared_preferences.dart';
 Future<SessionSnapshot> _noPanicSession() async =>
     const SessionSnapshot(status: SessionReadStatus.absent);
 
+/// No native Check-In / Safe Walk session either.
+Future<SessionSnapshot> _noNativeSession(EmergencySessionKind _) async =>
+    const SessionSnapshot(status: SessionReadStatus.absent);
+
 Future<SessionSnapshot> Function() _panicIn(
   EmergencySessionLifecycle lifecycleState, {
   SessionReadStatus status = SessionReadStatus.present,
@@ -22,6 +26,7 @@ void main() {
 
   test('reports no session when neither projection is persisted', () async {
     final probe = SafetySessionActivityProbe(
+      sessionDiscovery: _noNativeSession,
       panicDiscovery: _noPanicSession,
       preferencesLoader: () => _loaderWith(<String, Object>{}),
     );
@@ -31,6 +36,7 @@ void main() {
 
   test('detects an active check-in projection', () async {
     final probe = SafetySessionActivityProbe(
+      sessionDiscovery: _noNativeSession,
       panicDiscovery: _noPanicSession,
       preferencesLoader: () => _loaderWith(<String, Object>{
         'check_in_state_v2': '{"active":true,"totalSeconds":600}',
@@ -42,6 +48,7 @@ void main() {
 
   test('detects an active safe-walk projection', () async {
     final probe = SafetySessionActivityProbe(
+      sessionDiscovery: _noNativeSession,
       panicDiscovery: _noPanicSession,
       preferencesLoader: () => _loaderWith(<String, Object>{
         'safe_walk_state_v2': '{"active":true,"totalSeconds":900}',
@@ -53,6 +60,7 @@ void main() {
 
   test('an explicitly inactive projection does not block reset', () async {
     final probe = SafetySessionActivityProbe(
+      sessionDiscovery: _noNativeSession,
       panicDiscovery: _noPanicSession,
       preferencesLoader: () => _loaderWith(<String, Object>{
         'check_in_state_v2': '{"active":false}',
@@ -64,6 +72,7 @@ void main() {
 
   test('an unparsable projection fails closed', () async {
     final probe = SafetySessionActivityProbe(
+      sessionDiscovery: _noNativeSession,
       panicDiscovery: _noPanicSession,
       preferencesLoader: () => _loaderWith(<String, Object>{
         'safe_walk_state_v2': 'not-json',
@@ -81,6 +90,7 @@ void main() {
 
   test('a storage failure fails closed', () async {
     final probe = SafetySessionActivityProbe(
+      sessionDiscovery: _noNativeSession,
       panicDiscovery: _noPanicSession,
       preferencesLoader: () =>
           Future<SharedPreferences>.error(Exception('storage unavailable')),
@@ -106,6 +116,7 @@ void main() {
 
   test('an ARMED panic countdown blocks reset even with no projection', () async {
     final probe = SafetySessionActivityProbe(
+      sessionDiscovery: _noNativeSession,
       panicDiscovery: _panicIn(EmergencySessionLifecycle.armed),
       preferencesLoader: () => _loaderWith(<String, Object>{}),
     );
@@ -121,6 +132,7 @@ void main() {
 
   test('a PREPARING panic session also blocks reset', () async {
     final probe = SafetySessionActivityProbe(
+      sessionDiscovery: _noNativeSession,
       panicDiscovery: _panicIn(EmergencySessionLifecycle.preparing),
       preferencesLoader: () => _loaderWith(<String, Object>{}),
     );
@@ -130,6 +142,7 @@ void main() {
 
   test('a CLAIMED panic session blocks reset', () async {
     final probe = SafetySessionActivityProbe(
+      sessionDiscovery: _noNativeSession,
       panicDiscovery: _panicIn(EmergencySessionLifecycle.claimed),
       preferencesLoader: () => _loaderWith(<String, Object>{}),
     );
@@ -148,6 +161,7 @@ void main() {
       EmergencySessionLifecycle.absent,
     ]) {
       final probe = SafetySessionActivityProbe(
+        sessionDiscovery: _noNativeSession,
         panicDiscovery: _panicIn(finished),
         preferencesLoader: () => _loaderWith(<String, Object>{}),
       );
@@ -162,6 +176,7 @@ void main() {
 
   test('an absent panic slot does not block reset', () async {
     final probe = SafetySessionActivityProbe(
+      sessionDiscovery: _noNativeSession,
       panicDiscovery: _noPanicSession,
       preferencesLoader: () => _loaderWith(<String, Object>{}),
     );
@@ -175,6 +190,7 @@ void main() {
       SessionReadStatus.corrupted,
     ]) {
       final probe = SafetySessionActivityProbe(
+        sessionDiscovery: _noNativeSession,
         panicDiscovery: _panicIn(
           EmergencySessionLifecycle.unknown,
           status: status,
@@ -192,10 +208,95 @@ void main() {
 
   test('a throwing panic discovery fails closed', () async {
     final probe = SafetySessionActivityProbe(
+      sessionDiscovery: _noNativeSession,
       panicDiscovery: () async => throw const FormatException('native down'),
       preferencesLoader: () => _loaderWith(<String, Object>{}),
     );
 
     expect(await probe.hasActiveSession(), isTrue);
+  });
+
+  // 2026-12-12: the forgot-PIN reset must not cancel a native Check-In or
+  // Safe Walk whose SharedPreferences projection is missing.
+  group('native Check-In / Safe Walk slots', () {
+    NativeSessionDiscovery liveOnly(
+      EmergencySessionKind live, {
+      EmergencySessionLifecycle state = EmergencySessionLifecycle.armed,
+      SessionReadStatus status = SessionReadStatus.present,
+    }) => (kind) async => kind == live
+        ? SessionSnapshot(status: status, lifecycleState: state)
+        : const SessionSnapshot(status: SessionReadStatus.absent);
+
+    for (final kind in <EmergencySessionKind>[
+      EmergencySessionKind.checkIn,
+      EmergencySessionKind.safeWalk,
+    ]) {
+      test('an armed native ${kind.wireName} blocks reset with no projection',
+          () async {
+        final probe = SafetySessionActivityProbe(
+          panicDiscovery: _noPanicSession,
+          sessionDiscovery: liveOnly(kind),
+          preferencesLoader: () => _loaderWith(<String, Object>{}),
+        );
+
+        expect(await probe.hasActiveSession(), isTrue);
+        expect(await probe.hasActiveNativeSession(kind), isTrue);
+      });
+
+      test('an unreadable native ${kind.wireName} slot fails closed', () async {
+        final probe = SafetySessionActivityProbe(
+          panicDiscovery: _noPanicSession,
+          sessionDiscovery: liveOnly(
+            kind,
+            state: EmergencySessionLifecycle.unknown,
+            status: SessionReadStatus.unknown,
+          ),
+          preferencesLoader: () => _loaderWith(<String, Object>{}),
+        );
+
+        expect(await probe.hasActiveSession(), isTrue);
+      });
+
+      test('a finished native ${kind.wireName} does not block reset', () async {
+        final probe = SafetySessionActivityProbe(
+          panicDiscovery: _noPanicSession,
+          sessionDiscovery: liveOnly(
+            kind,
+            state: EmergencySessionLifecycle.cancelled,
+          ),
+          preferencesLoader: () => _loaderWith(<String, Object>{}),
+        );
+
+        expect(await probe.hasActiveSession(), isFalse);
+      });
+    }
+
+    test('every native kind a reset can cancel is consulted', () async {
+      final asked = <EmergencySessionKind>[];
+      final probe = SafetySessionActivityProbe(
+        panicDiscovery: _noPanicSession,
+        sessionDiscovery: (kind) async {
+          asked.add(kind);
+          return const SessionSnapshot(status: SessionReadStatus.absent);
+        },
+        preferencesLoader: () => _loaderWith(<String, Object>{}),
+      );
+
+      expect(await probe.hasActiveSession(), isFalse);
+      expect(asked, <EmergencySessionKind>[
+        EmergencySessionKind.checkIn,
+        EmergencySessionKind.safeWalk,
+      ]);
+    });
+
+    test('a throwing native discovery fails closed', () async {
+      final probe = SafetySessionActivityProbe(
+        panicDiscovery: _noPanicSession,
+        sessionDiscovery: (_) async => throw const FormatException('down'),
+        preferencesLoader: () => _loaderWith(<String, Object>{}),
+      );
+
+      expect(await probe.hasActiveSession(), isTrue);
+    });
   });
 }
