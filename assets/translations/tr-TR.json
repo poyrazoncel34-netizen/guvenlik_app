@@ -1089,5 +1089,7 @@
   "bootstrap_recovery_reset_dialog_title": "Yerel verileri sıfırla",
   "bootstrap_recovery_reset_dialog_body": "Bu işlem PIN, kişiler ve ayarlar dahil cihazdaki KoruBeni verilerini kalıcı olarak siler.",
   "bootstrap_recovery_reset_dialog_hint": "SIFIRLA yazarak onaylayın",
-  "bootstrap_recovery_reset_dialog_cancel": "Vazgeç"
+  "bootstrap_recovery_reset_dialog_cancel": "Vazgeç",
+  "bootstrap_recovery_call": "Acil Kişiyi Ara",
+  "bootstrap_recovery_call_failed": "Arama ekranı açılamadı. Telefonunuzun arama uygulamasını kullanın."
 }

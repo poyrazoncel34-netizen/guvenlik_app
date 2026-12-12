@@ -8,8 +8,15 @@ void main() {
         'lib/screens/countdown_screen.dart',
       ).readAsStringSync();
 
+      final validator = File(
+        'lib/core/utils/emergency_number_validator.dart',
+      ).readAsStringSync();
       expect(
-        source.contains('EmergencyNumberValidator.isCallableEmergencyTarget'),
+        source.contains('EmergencyNumberValidator.isCallableEmergencyTarget') ||
+            (source.contains('EmergencyNumberValidator.callablePrimaryOrNull') &&
+                RegExp(
+                  r'callablePrimaryOrNull[\s\S]*?isCallableEmergencyTarget',
+                ).hasMatch(validator)),
         isTrue,
         reason:
             'countdown_screen must allow official short codes while still '

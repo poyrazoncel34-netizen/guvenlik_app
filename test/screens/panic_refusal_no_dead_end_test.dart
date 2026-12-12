@@ -184,7 +184,6 @@ const Set<String> _gateRefusals = <String>{
   'entitlementDenied',
   'entitlementUnknown',
   'pinNotConfigured',
-  'pinReadFailed',
   'targetNotCallable',
   'callableTargetMissing',
   'invalidTarget',
@@ -257,9 +256,11 @@ const List<_Row> _blockedRows = <_Row>[
     pin: _Pin.absent,
     nativeCode: false,
   ),
+  // An unreadable PIN store is a device fault, not a refused gate: the user
+  // keeps the manual call to the armed contact (2026-12-12).
   _Row(
     'pinReadFailed',
-    <String>[kPinSettings],
+    <String>[kPinSettings, kCall],
     pin: _Pin.unreadable,
     nativeCode: false,
   ),

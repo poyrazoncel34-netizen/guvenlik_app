@@ -26,11 +26,15 @@ abstract final class PanicArmPolicy {
   /// Authorization and target refusals. Offering a call for one of these would
   /// bypass the gate that refused (entitlement, PIN) or dial a number that
   /// failed validation, so the dialog offers only their fix.
+  ///
+  /// `pinReadFailed` is deliberately NOT here: an unreadable PIN store is a
+  /// device fault, not a refused authorization. Treating it as a gate left a
+  /// person in danger with a dialog that offered no way to call anyone. The
+  /// automatic session is still refused; only the manual dialer is offered.
   static const Set<String> _gateRefusals = <String>{
     'entitlementDenied',
     'entitlementUnknown',
     'pinNotConfigured',
-    'pinReadFailed',
     'targetNotCallable',
     'callableTargetMissing',
     'invalidTarget',

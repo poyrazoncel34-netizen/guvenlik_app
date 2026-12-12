@@ -188,12 +188,31 @@ void main() {
     // dialer works on any Android, and a refusal nothing can fix must not end
     // on a dialog with nothing to press. invalidTarget joined it: the native
     // side rejected the number itself.
+    // pinReadFailed left this list on 2026-12-12: an unreadable PIN store is
+    // a device fault, not a refused authorization, and the dialog must still
+    // let the owner call their contact by hand.
+    test('offers a manual call when the PIN store cannot be read', () {
+      expect(
+        PanicArmPolicy.manualDialNumber(
+          const ArmRejected('pinReadFailed', rejectedToken: token),
+          '+905001234567',
+        ),
+        '+905001234567',
+      );
+      expect(
+        PanicArmPolicy.dispositionFor(
+          const ArmRejected('pinReadFailed', rejectedToken: token),
+        ),
+        PanicArmDisposition.blocked,
+        reason: 'the automatic session still needs a readable PIN',
+      );
+    });
+
     test('never offers a call for authorization or target refusals', () {
       for (final reason in <String>{
         'entitlementDenied',
         'entitlementUnknown',
         'pinNotConfigured',
-        'pinReadFailed',
         'targetNotCallable',
         'callableTargetMissing',
         'invalidTarget',

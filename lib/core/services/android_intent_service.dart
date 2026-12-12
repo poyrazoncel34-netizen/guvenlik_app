@@ -122,4 +122,17 @@ class AndroidIntentService {
       return false;
     }
   }
+
+  /// Opens the system dialer with no number, so the user can type any number
+  /// themselves. Used only where no stored number can be read.
+  static Future<bool> openEmptyDialer() async {
+    try {
+      return await launchUrl(
+        Uri(scheme: 'tel', path: ''),
+        mode: LaunchMode.externalApplication,
+      );
+    } catch (_) {
+      return false;
+    }
+  }
 }

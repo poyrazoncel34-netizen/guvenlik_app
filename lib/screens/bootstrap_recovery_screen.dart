@@ -8,6 +8,7 @@ import '../core/services/emergency_session_contract.dart';
 typedef BootstrapRetry = Future<bool> Function();
 typedef ActiveSafetySessionCheck = Future<bool> Function();
 typedef LocalDataReset = Future<WipeResult> Function();
+typedef EmergencyDialerOpener = Future<bool> Function();
 
 /// Fail-closed recovery surface used only when the PIN storage boundary could
 /// not be read during critical bootstrap.
@@ -27,6 +28,7 @@ class BootstrapRecoveryScreen extends StatefulWidget {
     required this.hasActiveSafetySession,
     required this.resetLocalData,
     required this.onRecovered,
+    this.openEmergencyDialer,
   });
 
   final String reasonCode;
@@ -34,6 +36,12 @@ class BootstrapRecoveryScreen extends StatefulWidget {
   final ActiveSafetySessionCheck hasActiveSafetySession;
   final LocalDataReset resetLocalData;
   final VoidCallback onRecovered;
+
+  /// Opens the system dialer, prefilled with the primary emergency contact
+  /// when it can still be read. This screen replaces the whole app, so without
+  /// this exit a person in danger whose secure storage failed could not reach
+  /// anyone from KoruBeni. The user completes the call; nothing dials itself.
+  final EmergencyDialerOpener? openEmergencyDialer;
 
   @override
   State<BootstrapRecoveryScreen> createState() =>
@@ -54,6 +62,14 @@ class _BootstrapRecoveryScreenState extends State<BootstrapRecoveryScreen> {
     }
     setState(() => _busy = false);
     _showMessage('bootstrap_recovery_retry_failed'.tr());
+  }
+
+  Future<void> _openDialer() async {
+    final opener = widget.openEmergencyDialer;
+    if (opener == null) return;
+    final opened = await opener();
+    if (!mounted || opened) return;
+    _showMessage('bootstrap_recovery_call_failed'.tr());
   }
 
   Future<void> _requestReset() async {
@@ -172,6 +188,17 @@ class _BootstrapRecoveryScreenState extends State<BootstrapRecoveryScreen> {
                         child: Text('bootstrap_recovery_reset'.tr()),
                       ),
                     ),
+                    if (widget.openEmergencyDialer != null) ...[
+                      const SizedBox(height: 12),
+                      SizedBox(
+                        width: double.infinity,
+                        child: TextButton.icon(
+                          onPressed: _openDialer,
+                          icon: const Icon(Icons.call_rounded),
+                          label: Text('bootstrap_recovery_call'.tr()),
+                        ),
+                      ),
+                    ],
                   ],
                 ),
               ),
