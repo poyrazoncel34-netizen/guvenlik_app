@@ -10,7 +10,6 @@ import 'package:flutter/services.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:provider/provider.dart';
 import '../core/app_colors.dart';
-import '../core/constants/app_constants.dart';
 import '../core/services/emergency_session_contract.dart';
 import '../core/services/onboarding_contact_gate_service.dart';
 import '../core/services/panic_countdown_guard.dart';
@@ -130,15 +129,14 @@ class _PanicButtonState extends State<PanicButton>
     );
     if (!mounted || !allowed || !_isCurrentPress(epoch)) return;
 
-    // İlk kullanımda uyarı dialogu göster; dialog varsa press iptal edilir.
-    final shown = await FeatureWarningHelper.showIfNeeded(
-      context,
-      prefKey: AppConstants.prefWarningPanic,
-      featureName: 'panic_button',
-      title: FeatureWarningHelper.panicTitle,
-      content: FeatureWarningHelper.panicContent,
-    );
-    if (!shown || !_isCurrentPress(epoch)) return;
+    // First use: the warning took this press. Accepting it goes on to the
+    // explicit start confirmation instead of losing the press (PNK-09).
+    final warning = await FeatureWarningHelper.panicWarning(context);
+    if (warning == FeatureWarningOutcome.acceptedNow && mounted) {
+      return unawaited(_onAccessibleTap(entitlementChecked: true));
+    }
+    if (warning != FeatureWarningOutcome.alreadyAccepted) return;
+    if (!_isCurrentPress(epoch)) return;
 
     final elapsed = _holdStopwatch?.elapsed ?? Duration.zero;
     HapticFeedback.heavyImpact();
@@ -327,23 +325,16 @@ class _PanicButtonState extends State<PanicButton>
   /// not the hold duration. Subscription gate and feature-warning gate run
   /// before the dialog so the user is not prompted to confirm something the
   /// app will then refuse to start.
-  Future<void> _onAccessibleTap() async {
+  Future<void> _onAccessibleTap({bool entitlementChecked = false}) async {
     if (_isArmed || _countdownOpening) return;
 
-    final allowed = await SubscriptionGate.ensureAccess(
-      context,
-      PremiumFeature.panic,
-    );
+    final allowed =
+        entitlementChecked ||
+        await SubscriptionGate.ensureAccess(context, PremiumFeature.panic);
     if (!allowed || !mounted) return;
 
-    final shown = await FeatureWarningHelper.showIfNeeded(
-      context,
-      prefKey: AppConstants.prefWarningPanic,
-      featureName: 'panic_button',
-      title: FeatureWarningHelper.panicTitle,
-      content: FeatureWarningHelper.panicContent,
-    );
-    if (!shown || !mounted) return;
+    final warning = await FeatureWarningHelper.panicWarning(context);
+    if (warning == FeatureWarningOutcome.notAccepted || !mounted) return;
 
     final confirmed = await showDialog<bool>(
       context: context,

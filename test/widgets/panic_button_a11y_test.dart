@@ -91,7 +91,7 @@ void main() {
       // the user is not prompted to confirm something the app will refuse.
       expect(source.contains('_onAccessibleTap'), isTrue);
       final methodStart = source.indexOf(
-        'Future<void> _onAccessibleTap() async',
+        'Future<void> _onAccessibleTap(',
       );
       expect(methodStart, isNot(-1));
       // Method body ends at the next top-level method declaration. Look for
@@ -122,7 +122,8 @@ void main() {
         reason: 'Subscription gate must run before the confirmation dialog.',
       );
       expect(
-        methodBody.contains('FeatureWarningHelper.showIfNeeded'),
+        methodBody.contains('FeatureWarningHelper.showIfNeeded') ||
+            methodBody.contains('FeatureWarningHelper.panicWarning'),
         isTrue,
         reason: 'First-use warning must run before the confirmation dialog.',
       );

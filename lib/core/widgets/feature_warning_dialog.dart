@@ -12,11 +12,60 @@ import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import '../app_colors.dart';
+import '../constants/app_constants.dart';
 import '../services/legal_log_service.dart';
 import 'escape_dismissible.dart';
 
+/// What happened at a first-use warning, for callers that must tell a press
+/// the dialog consumed apart from one that went straight through.
+enum FeatureWarningOutcome {
+  /// Accepted on an earlier use; no dialog was shown.
+  alreadyAccepted,
+
+  /// The dialog was shown now and the user accepted it.
+  acceptedNow,
+
+  /// Not accepted (dialog escaped, or the host context is gone).
+  notAccepted,
+}
+
 class FeatureWarningHelper {
   FeatureWarningHelper._();
+
+  /// The panic first-use warning.
+  static Future<FeatureWarningOutcome> panicWarning(BuildContext context) =>
+      showWithOutcome(
+        context,
+        prefKey: AppConstants.prefWarningPanic,
+        featureName: 'panic_button',
+        title: panicTitle,
+        content: panicContent,
+      );
+
+  /// [showIfNeeded], reporting whether the dialog was shown and accepted now.
+  static Future<FeatureWarningOutcome> showWithOutcome(
+    BuildContext context, {
+    required String prefKey,
+    required String featureName,
+    required String title,
+    required String content,
+  }) async {
+    final prefs = await SharedPreferences.getInstance();
+    if (prefs.getBool(prefKey) ?? false) {
+      return FeatureWarningOutcome.alreadyAccepted;
+    }
+    if (!context.mounted) return FeatureWarningOutcome.notAccepted;
+    await showIfNeeded(
+      context,
+      prefKey: prefKey,
+      featureName: featureName,
+      title: title,
+      content: content,
+    );
+    return (prefs.getBool(prefKey) ?? false)
+        ? FeatureWarningOutcome.acceptedNow
+        : FeatureWarningOutcome.notAccepted;
+  }
 
   /// Shows the first-use warning dialog for a feature.
   ///

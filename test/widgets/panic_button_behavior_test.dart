@@ -414,17 +414,11 @@ void main() {
     expect(find.byType(ContactsPage), findsOneWidget);
   });
 
-  testWidgets('PNK-09: accepting first-use warning cancels that first hold', (
-    tester,
-  ) async {
-    SharedPreferences.setMockInitialValues(<String, Object>{});
-    await tester.runAsync(ContactService.getContactRecords);
-    await pumpButton(tester, verifiedPro);
-
-    await holdPastGate(tester);
-    expect(find.byType(AlertDialog), findsOneWidget);
-    expect(find.byType(CountdownScreen), findsNothing);
-
+  // PNK-09 (changed 2026-12-12): the first-use warning used to CANCEL the
+  // first hold, so a person's very first SOS press in a real emergency did
+  // nothing. Accepting the warning now continues that press to the explicit
+  // start confirmation, which still guards against an accidental touch.
+  Future<void> acceptFirstUseWarning(WidgetTester tester) async {
     await tester.tap(find.text('feature_warning_continue'));
     await tester.runAsync(
       () => Future<void>.delayed(const Duration(milliseconds: 300)),
@@ -432,14 +426,57 @@ void main() {
     for (var i = 0; i < 8; i++) {
       await tester.pump(const Duration(milliseconds: 100));
     }
-    expect(find.byType(AlertDialog), findsNothing);
+  }
+
+  testWidgets('PNK-09: accepting the first-use warning continues that press', (
+    tester,
+  ) async {
+    SharedPreferences.setMockInitialValues(<String, Object>{});
+    await tester.runAsync(ContactService.getContactRecords);
+    await pumpButton(tester, verifiedPro);
+
+    await holdPastGate(tester);
+    expect(find.text('feature_warning_continue'), findsOneWidget);
     expect(find.byType(CountdownScreen), findsNothing);
+
+    await acceptFirstUseWarning(tester);
     expect(
       (await SharedPreferences.getInstance()).getBool('warning_panic_shown'),
       isTrue,
     );
+    // Not lost, and not armed silently either: one explicit confirmation.
+    expect(find.text('panic_button_a11y_confirm_start'), findsOneWidget);
+    expect(find.byType(CountdownScreen), findsNothing);
+
+    await tester.tap(find.text('panic_button_a11y_confirm_start'));
+    for (var i = 0; i < 10; i++) {
+      await tester.pump(const Duration(milliseconds: 100));
+    }
+    // Same outcome as a completed hold on this device (no contact saved).
+    expect(find.text('timer_emergency_contact_required'), findsOneWidget);
+  });
+
+  testWidgets('PNK-09b: cancelling that confirmation starts nothing', (
+    tester,
+  ) async {
+    SharedPreferences.setMockInitialValues(<String, Object>{});
+    await tester.runAsync(ContactService.getContactRecords);
+    await pumpButton(tester, verifiedPro);
 
     await holdPastGate(tester);
+    await acceptFirstUseWarning(tester);
+    await tester.tap(find.text('cancel'));
+    for (var i = 0; i < 6; i++) {
+      await tester.pump(const Duration(milliseconds: 100));
+    }
+
+    expect(find.byType(AlertDialog), findsNothing);
+    expect(find.byType(CountdownScreen), findsNothing);
+    expect(find.text('timer_emergency_contact_required'), findsNothing);
+
+    // Later presses go straight through: no warning, no extra confirmation.
+    await holdPastGate(tester);
+    expect(find.text('panic_button_a11y_confirm_start'), findsNothing);
     expect(find.text('timer_emergency_contact_required'), findsOneWidget);
   });
 
