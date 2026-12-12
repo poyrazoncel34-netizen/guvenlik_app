@@ -101,9 +101,11 @@ const Map<String, _Expect> _table = <String, _Expect>{
   ),
   // Dart side.
   'platformBridgeMissing': _Expect(null, call: true, bodyKey: notReady),
+  // A device fault, not refused authorization: the manual call stays open
+  // (2026-12-12) so SOS never locks up behind an unreadable keystore.
   'pinReadFailed': _Expect(
     ArmRemedy.pinSettings,
-    call: false,
+    call: true,
     bodyKey: 'pin_state_read_failed',
   ),
   'callableTargetMissing': _Expect(

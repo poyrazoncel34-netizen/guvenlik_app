@@ -11,6 +11,7 @@ import '../security/secure_storage_keys.dart';
 import 'contact_service.dart';
 import 'database_integrity_service.dart';
 import 'emergency_platform_service.dart';
+import 'funnel_metrics_service.dart';
 import 'local_database_service.dart';
 import 'local_logger_service.dart';
 
@@ -58,6 +59,7 @@ class UserDataExportService {
       'nativeSafetyDiagnostics': await EmergencyPlatformService.instance
           .readNativeSafetyDiagnostics(),
       'consentState': await consentManager.exportConsentLog(),
+      'funnelMetrics': await FunnelMetricsService.instance.snapshot(),
       // The user-requested diagnostics stage of the MP-29-017 policy. This is
       // the one moment a FULL scan is right: the user asked, is watching, and
       // unbounded time is acceptable -- unlike the connection open path, where

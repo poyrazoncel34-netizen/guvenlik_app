@@ -3,11 +3,15 @@ import 'package:guvenlik_app/core/constants/feature_access_matrix.dart';
 
 void main() {
   group('FeatureAccessMatrix', () {
-    test('panic remains Pro-only', () {
-      expect(FeatureAccessMatrix.isProFeature(PremiumFeature.panic), isTrue);
+    // Owner's product decision (2026-12-12): the SOS call is free for
+    // everyone. Reverting that commit restores the old Pro-only pin.
+    test('panic SOS is free for everyone', () {
+      expect(FeatureAccessMatrix.isFreeFeature(PremiumFeature.panic), isTrue);
+      expect(FeatureAccessMatrix.isProFeature(PremiumFeature.panic), isFalse);
       expect(
-        FeatureAccessMatrix.freeFeatures,
-        isNot(contains(PremiumFeature.panic)),
+        FeatureAccessMatrix.proBenefitKeys,
+        isNot(contains('subscription_value_panic')),
+        reason: 'the paywall must not sell a feature everyone already has',
       );
     });
 

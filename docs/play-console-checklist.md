@@ -124,21 +124,21 @@ https://poyrazoncel34-netizen.github.io/guvenlik_app/privacy_policy.html
 ### 3.2 App access
 
 **Nereye:** App content → **App access**
-Panik/SOS bir **KoruBeni Pro** özelliğidir; reviewer'ın Pro'yu test edebilmesi için
-talimat ver. **Bağımlılık:** §4 (abonelik ürünü Active) ile tutarlı olmalı.
+Panik/SOS herkese ücretsizdir; Check-In, Güvenli Yürüyüş ve ses tuşu tetikleyici
+**KoruBeni Pro** özelliğidir. Reviewer'ın Pro'yu test edebilmesi için talimat ver. **Bağımlılık:** §4 (abonelik ürünü Active) ile tutarlı olmalı.
 
 **Reviewer path (paste):**
 ```text
-Home -> locked Pro Panic/SOS button -> Paywall/test purchase -> Pro entitlement active -> Home -> Panic/SOS button -> long press -> emergency countdown.
+Home -> Panic/SOS button -> long press -> emergency countdown (free, no purchase needed). Pro: Settings -> KoruBeni Pro -> test purchase -> Check-In / Safe Walk unlocked.
 ```
 
 **Testing instructions (paste):**
 ```text
 Use a Google Play license tester account or internal/closed test track account.
 Install the Play internal/closed testing build.
-Open the paywall from the locked Panic/SOS button or Settings -> KoruBeni Pro.
+Open the paywall from Settings -> KoruBeni Pro or a locked Check-In / Safe Walk control.
 Complete sandbox/test purchase for the configured monthly or annual plan.
-Return to Home and verify the Panic/SOS button shows active Pro copy before long press.
+Return to Home and verify Check-In and Safe Walk are no longer locked.
 ```
 
 ### 3.3 Ads

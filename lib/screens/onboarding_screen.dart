@@ -14,6 +14,7 @@ import 'main_navigation.dart';
 import 'onboarding/onboarding_background_protection_step.dart';
 import 'onboarding/onboarding_contact_step.dart';
 import '../core/services/reduced_motion_policy.dart';
+import '../core/services/funnel_metrics_service.dart';
 
 /// Public entry point. It exists only to place [AppRestorationScope] ABOVE
 /// the stateful body, because a State cannot supply a restoration scope to
@@ -172,6 +173,9 @@ class _OnboardingScreenState extends State<OnboardingScreen>
       return;
     }
     HapticFeedback.mediumImpact();
+    unawaited(
+      FunnelMetricsService.instance.recordOnce(FunnelStep.onboardingCompleted),
+    );
     final onCompleted = widget.onCompleted;
     if (onCompleted != null) {
       onCompleted();

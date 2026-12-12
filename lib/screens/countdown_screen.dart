@@ -189,7 +189,16 @@ class _CountdownScreenState extends State<CountdownScreen>
             : 'entitlementUnknown',
       ));
     }
+    final primaryNumber = EmergencyNumberValidator.callablePrimaryOrNull(
+      _emergencyContact?.phone,
+    );
     if (_pinState != PinState.configured) {
+      if (_pinState == PinState.readFailed) {
+        // A device fault, not refused authorization: no session is armed, but
+        // the dialog keeps a MANUAL call to the primary (see PanicArmPolicy).
+        _armedTargetNumber = primaryNumber;
+        _armedTargetName = _emergencyContact?.name;
+      }
       return _record(ArmRejected(
         _pinState == PinState.readFailed ? 'pinReadFailed' : 'pinNotConfigured',
       ));
@@ -197,15 +206,6 @@ class _CountdownScreenState extends State<CountdownScreen>
 
     ArmResult result;
     try {
-      final primaryCandidate = _emergencyContact?.phone;
-      final primaryNumber =
-          primaryCandidate != null &&
-              EmergencyNumberValidator.isCallableEmergencyTarget(
-                primaryCandidate,
-              )
-          ? primaryCandidate
-          : null;
-
       // A safety session is bound only to the explicitly selected primary.
       // Silently falling back to list order can dispatch to the wrong person.
       if (primaryNumber == null) {

@@ -6,7 +6,7 @@ import 'package:guvenlik_app/core/constants/feature_access_matrix.dart';
 void main() {
   group('store release documentation gates', () {
     const trShort =
-        'Ücretsiz sahte çağrı, siren ve prova. Pro ile panik, check-in, güvenli yürüyüş.';
+        'Ücretsiz panik butonu, sahte çağrı, siren. Pro ile check-in ve güvenli yürüyüş.';
 
     test('canonical Console matrix equals every runtime feature tier', () {
       final copy = File(

@@ -195,4 +195,79 @@ void main() {
     );
     expect(find.text('Güvenli başlatma tamamlanamadı'), findsOneWidget);
   });
+
+  testWidgets('offers a dialer exit when an opener is provided', (
+    tester,
+  ) async {
+    var dialCalls = 0;
+
+    await pumpApp(
+      tester,
+      app(
+        BootstrapRecoveryScreen(
+          reasonCode: 'pinFailed',
+          retryBootstrap: () async => false,
+          hasActiveSafetySession: () async => false,
+          resetLocalData: () async => WipeResult.completed,
+          onRecovered: () {},
+          openEmergencyDialer: () async {
+            dialCalls++;
+            return true;
+          },
+        ),
+      ),
+    );
+
+    expect(find.text('Acil Kişiyi Ara'), findsOneWidget);
+    await tester.ensureVisible(find.text('Acil Kişiyi Ara'));
+    await tester.tap(find.text('Acil Kişiyi Ara'));
+    await tester.pump();
+
+    expect(dialCalls, 1);
+  });
+
+  testWidgets('dialer failure is surfaced, not swallowed', (tester) async {
+    await pumpApp(
+      tester,
+      app(
+        BootstrapRecoveryScreen(
+          reasonCode: 'pinFailed',
+          retryBootstrap: () async => false,
+          hasActiveSafetySession: () async => false,
+          resetLocalData: () async => WipeResult.completed,
+          onRecovered: () {},
+          openEmergencyDialer: () async => false,
+        ),
+      ),
+    );
+
+    await tester.ensureVisible(find.text('Acil Kişiyi Ara'));
+    await tester.tap(find.text('Acil Kişiyi Ara'));
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 100));
+
+    expect(
+      find.text(
+        'Arama ekranı açılamadı. Telefonunuzun arama uygulamasını kullanın.',
+      ),
+      findsOneWidget,
+    );
+  });
+
+  testWidgets('no dialer exit is drawn without an opener', (tester) async {
+    await pumpApp(
+      tester,
+      app(
+        BootstrapRecoveryScreen(
+          reasonCode: 'pinFailed',
+          retryBootstrap: () async => false,
+          hasActiveSafetySession: () async => false,
+          resetLocalData: () async => WipeResult.completed,
+          onRecovered: () {},
+        ),
+      ),
+    );
+
+    expect(find.text('Acil Kişiyi Ara'), findsNothing);
+  });
 }

@@ -2,6 +2,8 @@
 // KORUBENI - GUVENLIK UYGULAMASI
 // ============================================================================
 
+import 'dart:async';
+
 import 'dart:ui';
 import 'package:flutter/foundation.dart'
     show FlutterExceptionHandler, kIsWeb, kReleaseMode, visibleForTesting;
@@ -20,6 +22,9 @@ import 'core/widgets/app_privacy_shield.dart';
 import 'core/services/local_logger_service.dart';
 import 'core/services/app_bootstrap_service.dart';
 import 'core/services/app_reset_service.dart';
+import 'core/services/android_intent_service.dart';
+import 'core/services/contact_service.dart';
+import 'core/services/funnel_metrics_service.dart';
 import 'core/services/safety_session_activity_probe.dart';
 import 'core/services/best_effort_startup.dart';
 import 'core/services/startup_best_effort_services.dart';
@@ -130,6 +135,7 @@ void main() async {
                 // bypass a critical check that may have changed since the last
                 // attempt.
                 onRecovered: main,
+                openEmergencyDialer: _openRecoveryDialer,
               ),
             ),
           ),
@@ -160,6 +166,8 @@ void main() async {
   }
 
   installUnhandledErrorHandlers();
+  // Device-local only; see FunnelMetricsService. Never awaited.
+  unawaited(FunnelMetricsService.instance.recordOnce(FunnelStep.firstOpen));
 
   // Android 15 (API 35) enforces edge-to-edge for any app targeting SDK 35
   // or higher. Opt in explicitly so the engine never falls back to the
@@ -254,6 +262,24 @@ List<CriticalBootstrapStep> _criticalPreliminarySteps() => [
     }
   }),
 ];
+
+/// Recovery-screen exit to a human: the system dialer, prefilled with the
+/// primary contact when that store can still be read within two seconds,
+/// otherwise empty. The user presses call; nothing dials automatically.
+Future<bool> _openRecoveryDialer() async {
+  try {
+    final contact = await ContactService.getEmergencyContact().timeout(
+      const Duration(seconds: 2),
+    );
+    final phone = contact?.phone;
+    if (phone != null && await AndroidIntentService.openDialer(phone)) {
+      return true;
+    }
+  } catch (_) {
+    // Unreadable or slow store: fall through to the empty dialer.
+  }
+  return AndroidIntentService.openEmptyDialer();
+}
 
 Future<CriticalBootstrapResult> _runCriticalBootstrap() =>
     AppBootstrapService.production(

@@ -6,7 +6,7 @@
 KoruBeni: Panik Butonu, Siren
 
 ## Kısa Açıklama (79/80 karakter)
-Ücretsiz sahte çağrı, siren ve prova. Pro ile panik, check-in, güvenli yürüyüş.
+Ücretsiz panik butonu, sahte çağrı, siren. Pro ile check-in ve güvenli yürüyüş.
 
 ## Uzun Açıklama
 
@@ -14,9 +14,9 @@ Panik butonu, sahte çağrı ve siren tek uygulamada. KoruBeni, acil bir durumda
 
 ⚠️ ÖNEMLİ: Bu uygulama profesyonel güvenlik hizmeti yerine geçmez. KoruBeni bağımsız bir uygulamadır; herhangi bir kamu kurumu, kolluk birimi veya resmi acil servisle bağlantılı değildir ve bunları temsil etmez. Acil durumlarda her zaman 112'yi arayın.
 
-Ücretsiz: panik akışının Test Modu provası (gerçek arama yapılmaz), harita, sahte çağrı, siren, acil kişi yönetimi, plan notu ve güvenlik geçmişi.
+Ücretsiz: Panik/SOS butonu, panik akışının Test Modu provası (gerçek arama yapılmaz), harita, sahte çağrı, siren, acil kişi yönetimi, plan notu ve güvenlik geçmişi.
 
-KoruBeni Pro ile açılır: gerçek arama başlatan Panik/SOS akışı, güvenli yürüyüş/check-in ve ses tuşu tetikleyici.
+KoruBeni Pro ile açılır: güvenli yürüyüş/check-in ve ses tuşu tetikleyici.
 
 📍 HARİTA
 Kendi konumunuz, Harita ekranı açıkken haritada gösterilir; alınamazsa açıkça "konum alınamadı" durumu gösterilir. Panik, check-in ve güvenli yürüyüş konum kullanmaz ve konum paylaşmaz.
@@ -58,7 +58,7 @@ KoruBeni Pro isteğe bağlıdır. Satın alma, yenileme, iptal ve geri yükleme 
 
 ⚙️ İZİNLER HAKKINDA
 • Konum: Yalnızca Harita ekranında kendi konumunuzu göstermek için
-• Telefon: Pro panik akışında seçili numara için arama akışını başlatmak için
+• Telefon: Panik akışında seçili numara için arama akışını başlatmak için
 • Pil optimizasyonu: Pro check-in ve güvenli yürüyüş yardımcı zamanlayıcılarını desteklemek için
 İzinler yalnızca ilgili akışta ve kullanıcı bağlamı içinde istenir.
 

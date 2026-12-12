@@ -4,7 +4,7 @@
 
 **App Title (29/30):** KoruBeni: Panik Butonu, Siren
 **Short Description (79/80 karakter):**
-Ücretsiz sahte çağrı, siren ve prova. Pro ile panik, check-in, güvenli yürüyüş.
+Ücretsiz panik butonu, sahte çağrı, siren. Pro ile check-in ve güvenli yürüyüş.
 
 **Full Description (4000 karakter):**
 Panik butonu, sahte çağrı ve siren tek uygulamada. KoruBeni, acil bir durumda güvendiğiniz tek kişiye ulaşmayı önceden planlamanızı ve bu akışın provasını yapmanızı sağlayan bir kişisel güvenlik uygulamasıdır.
@@ -16,6 +16,9 @@ Panik akışının tamamını, gerçek arama yapmayan Test Modu ile ücretsiz pr
 ⚠️ ÖNEMLİ: KoruBeni resmi bir acil servis değildir ve 112'nin yerine geçmez. KoruBeni bağımsız bir uygulamadır; herhangi bir kamu kurumu, kolluk birimi veya resmi acil servisle bağlantılı değildir ve bunları temsil etmez. Gerçek bir acil durumda lütfen önce 112'yi arayın. KoruBeni yalnızca tamamlayıcı bir araçtır ve fiziksel koruma sağlamaz.
 
 ★ ÜCRETSİZ ÖZELLİKLER ★
+
+◉ Panik/SOS Butonu
+Uzun basarak panik akışını başlatın. 10 saniyelik geri sayım yanlışlıkla tetiklemeyi önler; PIN ile iptal edebilirsiniz. Panik akışı herkes için ücretsizdir; önce Test Modu ile prova edebilirsiniz.
 
 ◉ Harita
 Konum alınabilirse uygulama içinde gösterin; alınamazsa açık hata durumu görün.
@@ -36,9 +39,6 @@ Panik akışını baştan sona prova edin. Gerçek arama yapılmaz, kimseye mesa
 Gideceğiniz yeri ve dönüş planınızı not edin, isterseniz paylaşım ekranından güvendiğiniz birine gönderin. Uygulama içi olaylarınız cihazda yerel olarak birikir.
 
 ★ KORUBENİ PRO İLE AÇILAN ÖZELLİKLER ★
-
-◉ Panik/SOS Butonu
-Uzun basarak panik akışını başlatın. 10 saniyelik geri sayım yanlışlıkla tetiklemeyi önler; PIN ile iptal edebilirsiniz. Akışın provası Test Modu ile ücretsizdir; gerçek arama başlatan panik akışı KoruBeni Pro ile açılır.
 
 ◉ Güvenli Yürüyüş
 Gece veya güvensiz ortamlarda yardımcı check-in oturumu başlatın. Arka plan davranışı Android ayarlarına bağlıdır.

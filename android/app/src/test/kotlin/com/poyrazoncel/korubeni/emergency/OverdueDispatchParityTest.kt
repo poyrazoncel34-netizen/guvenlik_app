@@ -405,19 +405,23 @@ class OverdueDispatchParityTest {
 
     /**
      * Reboot recovery. elapsedRealtime restarts at zero, so the persisted wall
-     * deadline is the only reference that survives -- but it must be judged by
-     * the SAME 5-minute rule, and a reboot must not be able to resurrect a
-     * session that is hours old.
+     * deadline is the only reference that survives. A deadline that passed
+     * while the phone was OFF is the case a Check-In exists for, so the boot
+     * reconcile judges it against the power-loss window (2026-12-12) -- and a
+     * reboot still must not be able to resurrect a session that is hours old.
      */
     @Test
-    fun `reboot recovery applies the same limit on the only clock it has`() {
+    fun `reboot recovery calls within the power-loss window and never after it`() {
         val limit = OverdueDispatchPolicy.MAX_OVERDUE_DISPATCH_MS
+        val window = OverdueDispatchPolicy.MAX_OVERDUE_AFTER_POWER_LOSS_MS
         val cases = listOf(
             -1L to Expected.NOT_DUE,
             0L to Expected.CALLED,
             limit to Expected.CALLED,
-            limit + 1L to Expected.OFFERED,
-            3_600_000L to Expected.OFFERED,
+            limit + 1L to Expected.CALLED,
+            window to Expected.CALLED,
+            window + 1L to Expected.OFFERED,
+            24L * 3_600_000L to Expected.OFFERED,
         )
         val disagreements = mutableListOf<String>()
         for ((overdueBy, expected) in cases) {

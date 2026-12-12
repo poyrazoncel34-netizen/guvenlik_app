@@ -28,9 +28,11 @@ Future<bool?> _tapGuardedAction(
           body: Builder(
             builder: (context) => ElevatedButton(
               onPressed: () async {
+                // A paid SAFETY feature: panic is free, so Check-In carries
+                // the emergency authorization path this file pins.
                 allowed = await SubscriptionGate.ensureAccess(
                   context,
-                  PremiumFeature.panic,
+                  PremiumFeature.checkIn,
                 );
               },
               child: const Text('arm'),

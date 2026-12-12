@@ -9,11 +9,14 @@ Panic button, fake call, siren. No account. Your data stays on your device.
 **Full Description (4000 characters):**
 KoruBeni is an Android personal safety app that helps you view location status, run an on-device fake call simulation, and use additional safety tools with an optional Pro subscription.
 
-KoruBeni offers free basic safety tools. Panic/SOS, Safe Walk, check-in, and the volume-button trigger are available with KoruBeni Pro.
+KoruBeni's Panic/SOS button and basic safety tools are free. Safe Walk, check-in, and the volume-button trigger are available with KoruBeni Pro.
 
 ⚠️ IMPORTANT: KoruBeni is not an official emergency service and does not replace 112 (or your local emergency number). KoruBeni is an independent application. It is not affiliated with, and does not represent, any government body, law enforcement agency or official emergency service. In a real emergency, please call your local emergency number first. KoruBeni is only a complementary tool and does not provide physical protection.
 
 ★ FREE FEATURES ★
+
+◉ Panic/SOS Button
+Hold to start the panic flow. A 10-second countdown helps prevent accidental activation. The panic flow is free for everyone.
 
 ◉ Map
 Show your current location when available; show a clear unavailable state when it cannot be acquired.
@@ -28,9 +31,6 @@ Draw attention with a loud alarm.
 Save and manage trusted contacts locally on your device.
 
 ★ UNLOCKED WITH KORUBENI PRO ★
-
-◉ Panic/SOS Button
-With KoruBeni Pro, hold to start the panic flow. A 10-second countdown helps prevent accidental activation. This feature does not work on the free plan.
 
 ◉ Safe Walk
 Start a helper check-in session during night or unsafe situations. Background behavior depends on Android settings.
@@ -69,4 +69,4 @@ KoruBeni — Free map and fake call; optional Pro safety tools.
 **Contact Email:** korubeni.destek@gmail.com
 **Privacy Policy URL:** https://poyrazoncel34-netizen.github.io/guvenlik_app/privacy_policy.html
 
-**Tags:** safety, emergency, KoruBeni Pro panic button, map, personal security, Pro SOS, fake call
+**Tags:** safety, emergency, free panic button, map, personal security, SOS, fake call

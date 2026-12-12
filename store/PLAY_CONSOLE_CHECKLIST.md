@@ -62,7 +62,7 @@ build/app/outputs/bundle/playRelease/app-play-release.aab
 
 ## Reviewer Notes To Prepare
 
-- Panic/SOS is Pro-only.
+- Panic/SOS is free for every user; Check-In, Safe Walk and the volume trigger are Pro.
 - Basic access has no login.
 - Release builds set global `FLAG_SECURE`; screenshots, screen recording and recents capture are blocked. The in-app privacy mask and API 33+ recents-screenshot control add defence in depth; debug store-asset builds remain capture-capable.
 - CALL_PHONE is limited to user-armed Panic/SOS, Check-In, and Safe Walk expiry; the result is an unconfirmed Telecom request, with a user-tapped `ACTION_DIAL` fallback notification.

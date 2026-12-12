@@ -51,7 +51,9 @@ internal class SessionClockAuthority(
      */
     fun deadlineDecision(
         envelope: EmergencySessionEnvelope,
+        afterPowerLoss: Boolean = false,
     ): OverdueDispatchPolicy.Decision = OverdueDispatchPolicy.decide(
+        afterPowerLoss = afterPowerLoss,
         wallOverdueMs = wallClockMs() - envelope.finalDeadlineMs,
         monotonicOverdueMs = if (
             envelope.elapsedStampMs >= 0L && !isFromAnotherBoot(envelope)

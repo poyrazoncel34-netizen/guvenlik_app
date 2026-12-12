@@ -17,6 +17,13 @@ class EmergencyNumberValidator {
     return isUserContactPhoneNumber(number);
   }
 
+  /// The explicitly selected primary's number when it is callable, else null.
+  /// Never falls back to list order (wrong-person dispatch).
+  static String? callablePrimaryOrNull(String? candidate) =>
+      candidate != null && isCallableEmergencyTarget(candidate)
+      ? candidate
+      : null;
+
   static String? normalizedCallableTargetOrNull(String number) {
     return AndroidIntentService.normalizedCallableOrNull(number);
   }

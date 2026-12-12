@@ -3,8 +3,8 @@ import 'package:guvenlik_app/core/services/subscription_gate.dart';
 
 void main() {
   group('SubscriptionGate policy', () {
-    test('location, fakeCall, siren, contacts, contact add/select, testMode '
-        'and timeline are free', () {
+    test('panic, location, fakeCall, siren, contacts, contact add/select, '
+        'testMode and timeline are free', () {
       expect(
         SubscriptionGate.freeFeatures,
         equals({
@@ -17,6 +17,8 @@ void main() {
           // Rehearsal and the user's own local record: deliberately free.
           PremiumFeature.testMode,
           PremiumFeature.timeline,
+          // Owner's decision (2026-12-12): the SOS call is free for everyone.
+          PremiumFeature.panic,
         }),
       );
 
@@ -37,7 +39,6 @@ void main() {
       expect(
         proFeatures,
         containsAll([
-          PremiumFeature.panic,
           PremiumFeature.safeWalk,
           PremiumFeature.checkIn,
           PremiumFeature.volumeTrigger,
@@ -45,9 +46,9 @@ void main() {
       );
 
       expect(
-        SubscriptionGate.freeFeatures,
+        proFeatures,
         isNot(contains(PremiumFeature.panic)),
-        reason: 'Panic/SOS must remain Pro-only.',
+        reason: 'Panic/SOS is free for everyone (owner decision).',
       );
 
       // these are all free now — must NOT appear in pro features

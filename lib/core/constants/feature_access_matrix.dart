@@ -93,9 +93,12 @@ class FeatureAccessMatrix {
       titleKey: 'timeline',
       verificationLabel: 'Activity timeline / safety history / plan note',
     ),
+    // Free since 2026-12-12 (owner's choice, reversible in this one line):
+    // the button that calls a person in danger's contact is never behind a
+    // paywall. Check-In, Safe Walk and the volume trigger stay Pro.
     PremiumFeature.panic: FeatureAccessEntry(
       feature: PremiumFeature.panic,
-      access: FeatureAccessLevel.pro,
+      access: FeatureAccessLevel.free,
       titleKey: 'premium_feature_panic',
       verificationLabel: 'Panic/SOS button',
     ),
@@ -120,7 +123,6 @@ class FeatureAccessMatrix {
   };
 
   static const proBenefitKeys = <String>[
-    'subscription_value_panic',
     'subscription_value_walk',
     'subscription_value_checkin',
     'subscription_value_volume_trigger',
