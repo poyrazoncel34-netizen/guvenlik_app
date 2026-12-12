@@ -64,6 +64,33 @@ class OverdueDispatchPolicyTest {
         assertEquals(90_000L, decision.overdueMs)
     }
 
+    @Test
+    fun `the power-loss window is one hour and widens only the wall authority`() {
+        val window = OverdueDispatchPolicy.MAX_OVERDUE_AFTER_POWER_LOSS_MS
+        assertEquals(3_600_000L, window)
+
+        fun wall(age: Long) = OverdueDispatchPolicy.decide(
+            wallOverdueMs = age,
+            monotonicOverdueMs = null,
+            afterPowerLoss = true,
+        ).verdict
+        assertEquals(OverdueDispatchPolicy.Verdict.NOT_DUE, wall(-1L))
+        assertEquals(OverdueDispatchPolicy.Verdict.DISPATCH, wall(limit + 1L))
+        assertEquals(OverdueDispatchPolicy.Verdict.DISPATCH, wall(window))
+        assertEquals(OverdueDispatchPolicy.Verdict.OFFER_MANUAL, wall(window + 1L))
+        assertEquals(OverdueDispatchPolicy.Verdict.OFFER_MANUAL, wall(7L * 24L * 3_600_000L))
+
+        // Inside one boot the monotonic clock decides and the flag is ignored:
+        // a Doze-delayed alarm keeps the 5-minute rule.
+        val sameBoot = OverdueDispatchPolicy.decide(
+            wallOverdueMs = limit + 1L,
+            monotonicOverdueMs = limit + 1L,
+            afterPowerLoss = true,
+        )
+        assertEquals(OverdueDispatchPolicy.Verdict.OFFER_MANUAL, sameBoot.verdict)
+        assertEquals(OverdueDispatchPolicy.ClockAuthority.MONOTONIC, sameBoot.authority)
+    }
+
     /**
      * Property: whichever clock is authoritative, the verdict is a monotone
      * step function of age with exactly two edges, and it never depends on the

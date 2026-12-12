@@ -773,6 +773,36 @@ class EmergencySessionCoordinatorTest {
         assertEquals(LifecycleState.MANUAL_ACTION_REQUIRED, clocks.store.current?.lifecycleState)
     }
 
+    // 2026-12-12: a deadline that passed while the phone was OFF is the case a
+    // Check-In exists for. The boot reconcile calls within the power-loss
+    // window instead of leaving a notification on the phone nobody answered.
+    @Test
+    fun `boot reconcile calls a session that went overdue while the phone was off`() {
+        val clocks = BootClocks()
+        clocks.coordinator.arm(validArmRequest(randomId = "power-loss-call"))
+        clocks.reboot(atWall = now + 120_000L + 40L * 60_000L, elapsedSinceBoot = 25_000L)
+
+        clocks.coordinator.reconcileAfterBoot()
+
+        assertEquals(listOf("+905001234567"), clocks.calls.targets)
+        assertTrue(FallbackReason.OVERDUE_NOT_DISPATCHED !in clocks.fallback.reasons)
+    }
+
+    @Test
+    fun `boot reconcile still only offers a session older than the power-loss window`() {
+        val clocks = BootClocks()
+        clocks.coordinator.arm(validArmRequest(randomId = "power-loss-too-old"))
+        clocks.reboot(
+            atWall = now + 120_000L + OverdueDispatchPolicy.MAX_OVERDUE_AFTER_POWER_LOSS_MS + 1L,
+            elapsedSinceBoot = 25_000L,
+        )
+
+        clocks.coordinator.reconcileAfterBoot()
+
+        assertEquals(0, clocks.calls.targets.size)
+        assertEquals(listOf(FallbackReason.OVERDUE_NOT_DISPATCHED), clocks.fallback.reasons)
+    }
+
     @Test
     fun `an unreadable boot identity never blocks a due dispatch`() {
         val clocks = BootClocks()

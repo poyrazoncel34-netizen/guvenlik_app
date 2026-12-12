@@ -58,10 +58,30 @@ package com.poyrazoncel.korubeni.emergency
  * the CURRENT boot; elapsedRealtime restarts at zero, so across a reboot the
  * persisted wall deadline is the only reference there is, and it is used. That
  * is why [decide] takes `monotonicOverdueMs` as nullable rather than guessing.
+ *
+ * ## Power loss (2026-12-12)
+ *
+ * The 5-minute limit was also applied to a deadline that passed while the
+ * phone was OFF. That is the case a Check-In exists for -- a battery that died,
+ * a phone switched off by someone else -- and it ended in a notification on
+ * the very phone whose owner could not answer, never in the call. So the boot
+ * reconcile of an ARMED record written in an EARLIER boot -- and only that --
+ * judges it against the wider [MAX_OVERDUE_AFTER_POWER_LOSS_MS] window. Every
+ * other path keeps the 5-minute rule: within one boot (a Doze-delayed alarm),
+ * a CLAIMED record (something may already have reached Telecom), and a
+ * TIME_SET after a reboot (a network clock correction must not turn into an
+ * early call). Days-old sessions still never dial.
  */
 object OverdueDispatchPolicy {
     /** How late an automatic emergency call may still be placed. */
     const val MAX_OVERDUE_DISPATCH_MS = 5L * 60L * 1_000L
+
+    /**
+     * How late an automatic call may still be placed by the boot reconcile of
+     * a session whose deadline passed while the phone was off. A product
+     * decision, kept separate so it can be tuned on its own.
+     */
+    const val MAX_OVERDUE_AFTER_POWER_LOSS_MS = 60L * 60L * 1_000L
 
     enum class Verdict {
         /** The deadline has not arrived on the authoritative clock. */
@@ -100,14 +120,23 @@ object OverdueDispatchPolicy {
      * @param monotonicOverdueMs `elapsedRealtime() - elapsedRealtimeDeadlineMs`,
      *   or null when this record carries no elapsed stamp from the current boot
      *   and the monotonic clock therefore says nothing about it.
+     * @param afterPowerLoss true only from the boot reconcile of an ARMED
+     *   record written in an earlier boot; it widens the limit only when the
+     *   wall clock is the authority.
      */
-    fun decide(wallOverdueMs: Long, monotonicOverdueMs: Long?): Decision {
+    fun decide(
+        wallOverdueMs: Long,
+        monotonicOverdueMs: Long?,
+        afterPowerLoss: Boolean = false,
+    ): Decision {
         val authority =
             if (monotonicOverdueMs == null) ClockAuthority.WALL else ClockAuthority.MONOTONIC
         val overdueMs = monotonicOverdueMs ?: wallOverdueMs
         val verdict = when {
             overdueMs < 0L -> Verdict.NOT_DUE
             overdueMs <= MAX_OVERDUE_DISPATCH_MS -> Verdict.DISPATCH
+            afterPowerLoss && authority == ClockAuthority.WALL &&
+                overdueMs <= MAX_OVERDUE_AFTER_POWER_LOSS_MS -> Verdict.DISPATCH
             else -> Verdict.OFFER_MANUAL
         }
         return Decision(verdict, authority, overdueMs)

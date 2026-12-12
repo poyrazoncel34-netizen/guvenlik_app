@@ -279,7 +279,13 @@ class EmergencySessionCoordinator(
         CancelResult.Cancelled(token)
     }
 
-    fun claimAndDispatch(token: SessionToken): DispatchResult = synchronized(PROCESS_LOCK) {
+    fun claimAndDispatch(token: SessionToken): DispatchResult = claimAndDispatch(token, false)
+
+    /** [afterPowerLoss]: see [OverdueDispatchPolicy] "Power loss". */
+    private fun claimAndDispatch(
+        token: SessionToken,
+        afterPowerLoss: Boolean,
+    ): DispatchResult = synchronized(PROCESS_LOCK) {
         if (token.protocolVersion != EMERGENCY_PROTOCOL_VERSION) {
             return@synchronized DispatchResult.notAttempted(token)
         }
@@ -315,7 +321,10 @@ class EmergencySessionCoordinator(
         // passed the deadline", which both let an hours-late delivery call the
         // contact and refused an on-time ELAPSED_REALTIME alarm whenever the
         // user had set the wall clock back.
-        val freshness = clocks.deadlineDecision(current)
+        val freshness = clocks.deadlineDecision(
+            current,
+            afterPowerLoss = afterPowerLoss && current.lifecycleState == LifecycleState.ARMED,
+        )
         when (freshness.verdict) {
             OverdueDispatchPolicy.Verdict.NOT_DUE ->
                 // CLAIMED is deliberately exempt, but NOT for the reason first
@@ -650,6 +659,7 @@ class EmergencySessionCoordinator(
                 LifecycleState.ARMED -> reconcileArmedFromWall(
                     envelope,
                     alwaysRebaseElapsed = rebaseElapsedFromWall,
+                    afterPowerLoss = rebaseElapsedFromWall && clocks.isFromAnotherBoot(envelope),
                 )
                 LifecycleState.CLAIMED -> {
                     // CLAIMED is a durable uncertainty boundary, not timeless
@@ -687,16 +697,17 @@ class EmergencySessionCoordinator(
     private fun reconcileArmedFromWall(
         envelope: EmergencySessionEnvelope,
         alwaysRebaseElapsed: Boolean,
+        afterPowerLoss: Boolean = false,
     ) {
         // OD-1: judged on the clock that may be trusted for THIS record, not
         // always the wall clock. Inside one boot a wall clock the user moved
         // forward used to terminate a session that still had time left, and one
         // moved back used to hide a session that was genuinely due.
-        val freshness = clocks.deadlineDecision(envelope)
+        val freshness = clocks.deadlineDecision(envelope, afterPowerLoss)
         if (freshness.verdict != OverdueDispatchPolicy.Verdict.NOT_DUE) {
             // claimAndDispatch applies the same verdict, including OFFER_MANUAL,
             // so the decision is not restated here.
-            claimAndDispatch(envelope.token)
+            claimAndDispatch(envelope.token, afterPowerLoss)
             return
         }
         // A record older than the boot identities is re-tied to this boot now,
