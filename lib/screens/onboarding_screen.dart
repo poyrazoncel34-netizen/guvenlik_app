@@ -79,6 +79,9 @@ class _OnboardingScreenState extends State<OnboardingScreen>
       icon: Icons.lock_rounded,
       title: 'onboarding_1_title'.tr(),
       body: 'onboarding_1_body'.tr(),
+      // First-impression promise: the app never asks for an account or an
+      // e-mail (profile_email_cleanup_service.dart removed the last one).
+      footnote: 'onboarding_1_footnote'.tr(),
       color: AppColors.success,
     ),
     _OnboardingPage(
@@ -379,6 +382,21 @@ class _OnboardingScreenState extends State<OnboardingScreen>
                                     ),
                                   ),
                                 ),
+                                if (p.footnote != null) ...[
+                                  const SizedBox(height: 20),
+                                  Transform.translate(
+                                    offset: Offset(pageOffset * -15, 0),
+                                    child: Text(
+                                      p.footnote!,
+                                      textAlign: TextAlign.center,
+                                      style: TextStyle(
+                                        fontSize: 14,
+                                        fontWeight: FontWeight.w700,
+                                        color: p.color,
+                                      ),
+                                    ),
+                                  ),
+                                ],
                               ],
                             ),
                                 ),
@@ -497,6 +515,10 @@ class _OnboardingPage {
   final String body;
   final Color color;
 
+  /// Optional short line under the body, in the page colour. Only the first
+  /// page uses it today.
+  final String? footnote;
+
   /// Marks the page that carries the emergency-contact gate.
   final bool isContactStep;
 
@@ -510,6 +532,7 @@ class _OnboardingPage {
     required this.title,
     required this.body,
     required this.color,
+    this.footnote,
     this.isContactStep = false,
     this.isBackgroundStep = false,
   });

@@ -56,6 +56,7 @@ void main() {
       expect(find.text('KoruBeni yerel PIN ile korunur'), findsOneWidget);
       expect(find.textContaining('telefonun tamamını'), findsOneWidget);
       expect(find.textContaining('zorla açtırılamaz'), findsNothing);
+      expect(find.text('Hesap yok, e-posta yok. Hemen başla.'), findsOneWidget);
       expect(tester.takeException(), isNull);
       await tester.pumpWidget(const SizedBox());
     });

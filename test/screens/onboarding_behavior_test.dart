@@ -111,7 +111,7 @@ void main() {
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 500));
 
-    expect(find.text('Tek kişi. Senin seçtiğin.'), findsOneWidget);
+    expect(find.text('Sevdiğin biri için'), findsOneWidget);
     expect(find.text('KoruBeni yerel PIN ile korunur'), findsNothing);
   });
 
