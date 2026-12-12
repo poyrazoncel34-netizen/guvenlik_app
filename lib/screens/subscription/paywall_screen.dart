@@ -2,6 +2,8 @@
 // PAYWALL SCREEN — Custom RevenueCat purchase UI
 // ============================================================================
 
+import 'dart:async';
+
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:purchases_flutter/purchases_flutter.dart';
@@ -14,6 +16,7 @@ import '../../core/constants/feature_access_matrix.dart';
 import '../../core/widgets/panic_readiness_setup.dart';
 import '../../presentation/providers/subscription_provider.dart';
 import '../../core/design_tokens.dart';
+import '../../core/services/funnel_metrics_service.dart';
 
 class PaywallScreen extends StatefulWidget {
   final String? lockedFeatureTitleKey;
@@ -37,6 +40,7 @@ class _PaywallScreenState extends State<PaywallScreen> {
   @override
   void initState() {
     super.initState();
+    unawaited(FunnelMetricsService.instance.record(FunnelStep.paywallViewed));
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (!mounted) return;
       context.read<SubscriptionProvider>().initialize();

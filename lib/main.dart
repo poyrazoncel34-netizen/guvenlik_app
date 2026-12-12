@@ -2,6 +2,8 @@
 // KORUBENI - GUVENLIK UYGULAMASI
 // ============================================================================
 
+import 'dart:async';
+
 import 'dart:ui';
 import 'package:flutter/foundation.dart'
     show FlutterExceptionHandler, kIsWeb, kReleaseMode, visibleForTesting;
@@ -22,6 +24,7 @@ import 'core/services/app_bootstrap_service.dart';
 import 'core/services/app_reset_service.dart';
 import 'core/services/android_intent_service.dart';
 import 'core/services/contact_service.dart';
+import 'core/services/funnel_metrics_service.dart';
 import 'core/services/safety_session_activity_probe.dart';
 import 'core/services/best_effort_startup.dart';
 import 'core/services/startup_best_effort_services.dart';
@@ -163,6 +166,8 @@ void main() async {
   }
 
   installUnhandledErrorHandlers();
+  // Device-local only; see FunnelMetricsService. Never awaited.
+  unawaited(FunnelMetricsService.instance.recordOnce(FunnelStep.firstOpen));
 
   // Android 15 (API 35) enforces edge-to-edge for any app targeting SDK 35
   // or higher. Opt in explicitly so the engine never falls back to the

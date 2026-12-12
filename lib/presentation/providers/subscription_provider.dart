@@ -10,6 +10,7 @@ import '../../core/services/revenue_cat_service.dart';
 import '../../core/di/service_locator.dart';
 import '../../core/services/emergency_session_contract.dart';
 import '../../core/services/subscription_access_state.dart';
+import '../../core/services/funnel_metrics_service.dart';
 
 class SubscriptionProvider extends ChangeNotifier {
   SubscriptionProvider({RevenueCatService? revenueCatService})
@@ -154,6 +155,7 @@ class SubscriptionProvider extends ChangeNotifier {
   Future<String?> purchasePackage(Package package) async {
     _setLoading(true);
     _errorMessage = null;
+    unawaited(FunnelMetricsService.instance.record(FunnelStep.purchaseStarted));
     try {
       final info = await _rcService.purchasePackage(package);
       await _applyCustomerInfo(info);
@@ -164,6 +166,9 @@ class SubscriptionProvider extends ChangeNotifier {
         _errorMessage = 'subscription_error_entitlement';
         return _errorMessage;
       }
+      unawaited(
+        FunnelMetricsService.instance.record(FunnelStep.purchaseCompleted),
+      );
       return null;
     } on RevenueCatPurchaseException catch (e) {
       if (e.isCancelled) return null; // User cancelled — not an error

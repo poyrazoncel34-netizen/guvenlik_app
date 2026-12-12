@@ -1,5 +1,7 @@
 import 'package:shared_preferences/shared_preferences.dart';
 
+import 'funnel_metrics_service.dart';
+
 /// Remembers when the user last completed a Test Mode rehearsal.
 ///
 /// The readiness probe re-runs on every resume, so "last checked" always reads
@@ -21,6 +23,7 @@ class RehearsalRecordService {
     final prefs = await SharedPreferences.getInstance();
     final moment = at ?? DateTime.now();
     await prefs.setInt(prefLastRehearsalAt, moment.millisecondsSinceEpoch);
+    await FunnelMetricsService.instance.record(FunnelStep.rehearsalCompleted);
   }
 
   /// `null` means the user has never rehearsed — which is a fact worth showing,
