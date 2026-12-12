@@ -1082,6 +1082,8 @@
   "bootstrap_recovery_body_contacts": "The app is kept locked because emergency contacts could not be read from secure storage. You can try again or reset the local data on this device with explicit confirmation.",
   "bootstrap_recovery_retry": "Try Again",
   "bootstrap_recovery_reset": "Reset Local Data",
+  "bootstrap_recovery_call": "Call Emergency Contact",
+  "bootstrap_recovery_call_failed": "Could not open the call screen. Use your phone's dialer app.",
   "bootstrap_recovery_retry_failed": "Secure storage still cannot be read. Try again.",
   "bootstrap_recovery_reset_blocked_active_session": "Reset is not possible while a safety session is active.",
   "bootstrap_recovery_wipe_failed": "The data could not be deleted securely. Try again.",
