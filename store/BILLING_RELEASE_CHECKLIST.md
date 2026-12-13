@@ -18,7 +18,7 @@ Status: REVENUECAT / PLAY_CONSOLE / NEEDS_REAL_DEVICE_TEST. This repo does not p
 | BILL-10 | REVENUECAT | Annual package mapped | NOT_RUN | Not supplied |
 | BILL-11 | REVENUECAT | Product IDs remain dashboard-defined, not hardcoded in Dart | CODE_DONE | Paywall reads RevenueCat current offering packages |
 | BILL-12 | SIGNING | Production RevenueCat Android **public SDK key** supplied through the build environment and begins with `goog_`; no `test_` Test Store or `sk_` secret key is embedded | NOT_RUN | Operator evidence required; platform public SDK keys are designed for client apps, secret keys are server-only |
-| BILL-12A | PLAY_CONSOLE | First-release monthly/annual base plans have no trial or introductory offer unless the in-app paywall is separately updated and approved to disclose the exact offer terms | NOT_RUN | Dashboard evidence required; current custom paywall shows store price/period but not offer phases |
+| BILL-12A | PLAY_CONSOLE | Any offer on the monthly/annual base plans is a free trial only (recommended: 7 days, new subscribers); no paid introductory price | NOT_RUN | Dashboard evidence required. Since 2026-12-13 the paywall shows "İlk 7 gün ücretsiz, sonra yukarıdaki fiyat otomatik olarak alınır; deneme bitmeden Google Play'den iptal edersen ücret alınmaz" under a plan whenever Play returns a free phase for this user (`TrialOffer`, `paywall_trial_<package>` key). A paid intro phase is still not disclosed, so do not create one. License-tester screenshot of the paywall with the trial line is required. |
 
 ## Runtime Billing Tests
 
@@ -52,6 +52,15 @@ Status: REVENUECAT / PLAY_CONSOLE / NEEDS_REAL_DEVICE_TEST. This repo does not p
 - Purchase, restore, cancel/manage, renewal/lapse, expired/lapsed, account hold/paused, no-offering, and network-failure evidence must come from Play internal/closed test tracks on real devices.
 - Use a physical device, an opted-in license-tester account, the Play test-track opt-in URL, and one intended Google account on the device. Record package/version and timestamps with the evidence.
 - RevenueCat configuration order is product/base plan -> entitlement `KoruBeni Pro` -> current offering -> monthly/annual packages. A dashboard product that is not attached through this chain is invisible or does not unlock Pro.
-- Do not add a free trial/introductory offer to the first release while the current paywall cannot disclose its exact phases and post-offer billing terms.
+- A free trial is allowed: the paywall discloses its length and the automatic charge after it (BILL-12A). A paid introductory price is still not allowed, because the paywall does not show paid offer phases.
+
+## Pricing Recommendation (2026-12-13, owner to set in Play Console)
+
+Prices live only in Play Console base plans; the app shows whatever Play returns, so changing a price needs no app release.
+
+- Panic/SOS stays free. Pro sells Check-In, Safe Walk and the volume trigger.
+- Earlier suggestion was ₺49,99/month. Pronet's personal safety app sells ₺34,90/month and ₺349,99/year with a 24-hour alarm centre included, and Google's own Safety Check is free, so a timer-only Pro above that is hard to sell.
+- Recommended starting point: monthly ₺34,99, annual ₺299,99, both with a 7-day free trial for new subscribers. Revisit after the first month of conversion data.
+
 - Do not claim RevenueCat dashboard setup, Play Billing setup, or license-tester success without screenshots/logs from the relevant external system.
 - Production readiness remains `NOT_READY` until every required `PLAY_CONSOLE`, `REVENUECAT`, `SIGNING`, and `NEEDS_REAL_DEVICE_TEST` billing gate has evidence.

@@ -16,6 +16,7 @@ import '../../core/constants/feature_access_matrix.dart';
 import '../../core/widgets/panic_readiness_setup.dart';
 import '../../presentation/providers/subscription_provider.dart';
 import '../../core/design_tokens.dart';
+import '../../core/services/trial_offer.dart';
 import '../../core/services/funnel_metrics_service.dart';
 
 class PaywallScreen extends StatefulWidget {
@@ -528,6 +529,23 @@ class _PaywallScreenState extends State<PaywallScreen> {
                 fontWeight: FontWeight.w800,
               ),
             ),
+            // Shown only when Play is offering this user a free trial on this
+            // plan, so the length and the automatic charge are disclosed
+            // before the purchase (BILL-12A).
+            if (TrialOffer.fromProduct(package.storeProduct)
+                case final trial?) ...[
+              const SizedBox(height: 4),
+              Text(
+                trial.disclosureText(),
+                key: Key('paywall_trial_${package.identifier}'),
+                style: const TextStyle(
+                  color: AppColors.success,
+                  fontSize: 13,
+                  fontWeight: FontWeight.w700,
+                  height: 1.35,
+                ),
+              ),
+            ],
             const SizedBox(height: 4),
             Text(
               subtitle,
