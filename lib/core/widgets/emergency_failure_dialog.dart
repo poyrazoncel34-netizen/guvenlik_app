@@ -10,6 +10,7 @@ import '../services/emergency_result_policy.dart';
 import 'arm_remedy_button.dart';
 import 'arm_remedy_launcher.dart';
 import 'dispatch_outcome_list.dart';
+import 'emergency_follow_up_actions.dart';
 import '../navigation/own_route.dart';
 
 /// The FULLSCREEN BLOCKING failure surface. The user MUST interact: no silent
@@ -111,6 +112,12 @@ abstract final class EmergencyFailureDialog {
                 // it, so targets that were reached vanished from the account
                 // the user was given.
                 ...DispatchOutcomeList.build(copy.ledger),
+                // The call failed, so a text with the location matters more
+                // here than anywhere: offered, never sent by itself.
+                EmergencyFollowUpActions(
+                  primaryName: '',
+                  primaryPhone: phoneNumber,
+                ),
                 if (emergencyMessage != null) ...[
                   const SizedBox(height: 12),
                   Container(

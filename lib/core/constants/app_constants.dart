@@ -8,6 +8,12 @@ class AppConstants {
   static const int pinLength = 4;
   static const int countdownSeconds = 10;
 
+  // The public emergency number the user can open in the dialer with one tap
+  // (the "112'yi ara" button). Only ever pre-filled in the dialer for the user
+  // to press call: no automatic flow may target it. Change here for another
+  // country.
+  static const String emergencyServicesNumber = '112';
+
   // Limits
   static const int maxEmergencyContacts = 5;
 

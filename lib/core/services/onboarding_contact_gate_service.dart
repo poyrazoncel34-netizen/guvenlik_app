@@ -68,6 +68,19 @@ abstract final class OnboardingContactGateService {
     }
   }
 
+  /// Number of the stored primary contact, or null when there is none. Used
+  /// only to address the optional "let them know" text; never logged.
+  static Future<String?> primaryContactPhone() async {
+    try {
+      final contact = await ContactService.getEmergencyContact();
+      final phone = contact?.phone.trim();
+      return (phone == null || phone.isEmpty) ? null : phone;
+    } on Exception catch (e) {
+      debugPrint('OnboardingContactGate: contact phone read failed: $e');
+      return null;
+    }
+  }
+
   /// Translation key for an unusable number, or null when it is acceptable.
   /// Same boundary as the contacts page and the picker: contact-book
   /// formatting is removed, then the dispatch rule decides, so the field

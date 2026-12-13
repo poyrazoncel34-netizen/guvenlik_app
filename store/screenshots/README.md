@@ -15,6 +15,13 @@ Use exactly these files unless a new reviewed final set replaces them:
 | 3 | `store/screenshots/android/final/03_settings_legal.png` |
 | 4 | `store/screenshots/android/final/04_map.png` |
 
+Reshoot required before the next upload: `01_home_locked_panic.png` was captured
+while Panic/SOS was still Pro-gated and shows a "PRO SOS" badge and
+"Panik/SOS özelliği KoruBeni Pro ile açılır". Panic/SOS is free for every user
+since 2026-12-12 (`FeatureAccessMatrix`). Capture a new home screen from a
+DEBUG build with the free SOS button visible (`scripts/capture_screenshots.sh`),
+replace the file under `final/`, and only then upload. Status: NEEDS_OPERATOR_ACTION.
+
 Play requirements:
 
 - Minimum 2, maximum 8 screenshots.

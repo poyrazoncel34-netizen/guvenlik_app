@@ -7,15 +7,15 @@
 
 class LegalTexts {
   // ── Sürüm Numaraları ──────────────────────────────────────────────────────
-  static const String termsVersion = '4.1.0';
-  static const String kvkkVersion = '3.5.0';
-  static const String lastUpdated = '11 Ekim 2026';
-  static const String lastUpdatedEn = 'October 11, 2026';
+  static const String termsVersion = '4.2.0';
+  static const String kvkkVersion = '3.6.0';
+  static const String lastUpdated = '13 Aralık 2026';
+  static const String lastUpdatedEn = 'December 13, 2026';
   // Her belge kendi revizyon tarihini taşır: lastUpdated Kullanım Şartları'na,
   // lastUpdatedKvkk ise KVKK/Aydınlatma belgelerine aittir. v4.0.0'da Kullanım
   // Şartları'nın gövdesi yeniden yazıldığı için lastUpdated de birlikte taşındı.
-  static const String lastUpdatedKvkk = '11 Ekim 2026';
-  static const String lastUpdatedKvkkEn = 'October 11, 2026';
+  static const String lastUpdatedKvkk = '13 Aralık 2026';
+  static const String lastUpdatedKvkkEn = 'December 13, 2026';
 
   // ── Kullanım Sözleşmesi — Türkçe ─────────────────────────────────────────
   static const String termsOfServiceTr =
@@ -30,7 +30,7 @@ Bu Kullanım Sözleşmesi ("Sözleşme"), KoruBeni uygulamasını ("Uygulama") g
 
 Kullanıcı, Uygulamayı kurarak ve kullanarak bu Sözleşme'yi okuduğunu, anladığını ve tüm hükümleriyle kabul ettiğini beyan eder. Kullanıcı, herhangi bir hükmü kabul etmiyorsa Uygulamayı kullanmamalı ve cihazından kaldırmalıdır.
 
-6502 Sayılı Tüketicinin Korunması Hakkında Kanun kapsamında bilgilendirme: KoruBeni temel ücretsiz kullanım ve Google Play üzerinden yönetilen isteğe bağlı KoruBeni Pro aboneliği sunabilir. Panik/SOS, güvenli yürüyüş/check-in ve ses tuşu tetikleyici Pro ile açılabilir. Acil kişi yönetimi, siren, güvenlik geçmişi ve test modu bu sürümde ücretsizdir. KoruBeni profesyonel bir güvenlik hizmeti, acil müdahale servisi veya mesleki güvenlik çözümü DEĞİLDİR. Herhangi bir hizmet seviyesi taahhüdü verilmemektedir.
+6502 Sayılı Tüketicinin Korunması Hakkında Kanun kapsamında bilgilendirme: KoruBeni temel ücretsiz kullanım ve Google Play üzerinden yönetilen isteğe bağlı KoruBeni Pro aboneliği sunabilir. Panik/SOS herkes için ücretsizdir. Güvenli yürüyüş/check-in ve ses tuşu tetikleyici Pro ile açılabilir. Acil kişi yönetimi, siren, güvenlik geçmişi ve test modu bu sürümde ücretsizdir. KoruBeni profesyonel bir güvenlik hizmeti, acil müdahale servisi veya mesleki güvenlik çözümü DEĞİLDİR. Herhangi bir hizmet seviyesi taahhüdü verilmemektedir.
 
 ──────────────────────────────────────
 2. TANIMLAR
@@ -159,7 +159,7 @@ j) Uygulamanın PIN ile korunması ve PIN'in üçüncü kişilerle paylaşılmam
 ──────────────────────────────────────
 12. KONUM VE HARİTA
 ──────────────────────────────────────
-• Konum verisi yalnızca Kullanıcı Harita ekranını açtığında, kendi konumunu haritada göstermek için kullanılır. Panik, Kontrol Noktası ve Güvenli Yürüyüş konum kullanmaz ve konum paylaşmaz.
+• Konum verisi iki durumda kullanılır: Kullanıcı Harita ekranını açtığında kendi konumunu haritada göstermek için ve acil arama adımından sonraki ekranda, Kullanıcının göndereceği mesaja konum bağlantısı eklemek için. İkinci durumda konum yalnızca Kullanıcı konum işlenmesine açık rıza vermiş ve konum iznini açmışsa cihazda alınır; mesaj Kullanıcının kendi mesaj uygulamasında açılır ve yalnızca Kullanıcı Gönder'e basarsa gider. Uygulama konumu kendisi iletmez ve kalıcı olarak kaydetmez. Panik arama akışı, Kontrol Noktası ve Güvenli Yürüyüş konumu kendiliğinden kullanmaz ve paylaşmaz.
 • Gösterilen konumun doğruluğu GPS donanımına bağlıdır ve Geliştirici tarafından garanti edilmez.
 • Konum alınamazsa Uygulama sahte koordinat göstermez. Çevrimiçi harita karoları OpenStreetMap bağlantısı gerektirir.
 
@@ -236,7 +236,7 @@ This Terms of Service Agreement ("Agreement") is entered into between the party 
 
 By installing and using the Application, the User declares that they have read, understood and accepted this Agreement in full. A User who does not accept any provision must not use the Application and must remove it from their device.
 
-Notice under Consumer Protection Law No. 6502: KoruBeni may offer basic free functionality and an optional KoruBeni Pro subscription managed through Google Play. Panic/SOS, safe walk/check-in and the volume trigger may unlock with Pro. Emergency contact management, siren, safety history and test mode are free in this release. KoruBeni is NOT a professional security service, an emergency response service, or a professional security solution. No service level commitment is provided.
+Notice under Consumer Protection Law No. 6502: KoruBeni may offer basic free functionality and an optional KoruBeni Pro subscription managed through Google Play. Panic/SOS is free for everyone. Safe walk/check-in and the volume trigger may unlock with Pro. Emergency contact management, siren, safety history and test mode are free in this release. KoruBeni is NOT a professional security service, an emergency response service, or a professional security solution. No service level commitment is provided.
 
 ──────────────────────────────────────
 2. DEFINITIONS
@@ -365,7 +365,7 @@ j) Protecting the Application with a PIN and not sharing that PIN with third par
 ──────────────────────────────────────
 12. LOCATION AND MAP
 ──────────────────────────────────────
-• Location data is used only when the User opens the Map screen, to show their own position on the map. Panic, Check-In and Safe Walk do not use or share location.
+• Location data is used in two cases: when the User opens the Map screen, to show their own position on the map, and on the screen after the emergency call step, to add a location link to a text the User may send. In the second case the location is read on the device only if the User has given explicit consent to location processing and granted the location permission; the text opens in the User's own messaging app and is sent only if the User presses Send. The Application never transmits the location itself and never stores it permanently. The panic call flow, Check-In and Safe Walk do not use or share location by themselves.
 • The accuracy of the displayed location depends on GPS hardware and is not guaranteed by the Developer.
 • If location cannot be obtained, the Application does not display fabricated coordinates. Online map tiles require an OpenStreetMap connection.
 
@@ -452,8 +452,8 @@ Kategori          | Veri                              | Amaç                   
 ────────────────────────────────────────────────────────────────────────────────────────────────────────
 Kimlik            | Ad                                | Uygulama profili                      | Açık rıza
 Görsel            | İsteğe bağlı sahte çağrı avatarı  | Sahte çağrı kişiselleştirme           | Açık rıza
-İletişim          | Acil kişi adı, telefon numarası   | Acil durumda arama akışı              | Açık rıza
-Konum             | GPS koordinatları                 | Harita ekranında kendi konumunu göstermek | Açık rıza
+İletişim          | Acil kişi adı, telefon numarası   | Acil durumda arama akışı; Kullanıcının göndereceği mesajın alıcısı | Açık rıza
+Konum             | GPS koordinatları                 | Harita ekranında kendi konumunu göstermek; acil arama sonrası Kullanıcının göndereceği mesaja konum bağlantısı eklemek | Açık rıza
 Güvenlik          | PIN kodu (şifreli)                | Uygulama erişim kontrolü              | Meşru menfaat
 Cihaz             | Cihaz tipi, OS versiyonu          | Teknik uyumluluk & rıza logu          | Meşru menfaat
 Yasal Rıza Logu   | Rıza türü, tarih, versiyon        | KVKK uyum kaydı                       | Hukuki yükümlülük
@@ -484,7 +484,7 @@ Uygulama tüm rehber listesini okumaz. Yalnızca kullanıcının sistem seçicis
 • Profil bilgileri     : Uygulama kullanıldığı sürece; siz silene kadar
 • Sahte çağrı avatarı  : Siz silene veya uygulama verisini temizleyene kadar
 • Acil durum kişileri  : Yalnızca seçtiğiniz veya girdiğiniz kişiler; siz silene kadar
-• Konum bilgisi        : Yalnızca Harita ekranı açıkken cihaz belleğinde geçici olarak tutulur; ekrandan çıkıldığında silinir ve kalıcı olarak saklanmaz
+• Konum bilgisi        : Yalnızca Harita ekranı veya acil arama sonrasındaki ekran açıkken cihaz belleğinde geçici olarak tutulur; ekrandan çıkıldığında silinir ve kalıcı olarak saklanmaz. Kullanıcı mesajı gönderirse konum bağlantısı, Kullanıcının seçtiği kişiye Kullanıcının kendi mesaj uygulaması ve operatörü üzerinden iletilir
 • Harita karoları      : Uygulamaya özel yerel cache'te sağlayıcının HTTP cache talimatları süresince; talimat yoksa yedi gün. Cache 128 MiB ile sınırlıdır; süresi dolan/bozuk karolar açılışta, tüm karolar cihaz verisi silindiğinde temizlenir
 • Rıza logları         : Uygulama kullanıldığı sürece; cihaz verisini silene kadar
 • Abonelik verisi      : Doğrulama amacıyla RevenueCat/Google Play tarafından kendi saklama politikaları süresince işlenir; geliştirici ayrıca saklamaz
@@ -559,8 +559,8 @@ Category          | Data                              | Purpose                 
 ─────────────────────────────────────────────────────────────────────────────────────────────────────────
 Identity          | Name                              | Application profile                   | Explicit consent
 Visual            | Optional fake-call avatar         | Fake call personalization             | Explicit consent
-Contact           | Emergency contact name, phone     | Emergency call flow                   | Explicit consent
-Location          | GPS coordinates                   | Show your own position on the Map screen | Explicit consent
+Contact           | Emergency contact name, phone     | Emergency call flow; recipient of a text the user sends | Explicit consent
+Location          | GPS coordinates                   | Show your own position on the Map screen; add a location link to a text the user sends after the emergency call | Explicit consent
 Security          | PIN code (encrypted)              | App access control                    | Legitimate interest
 Device            | Device type, OS version           | Technical compatibility & consent log | Legitimate interest
 Legal Consent Log | Consent type, date, version       | KVKK compliance record                | Legal obligation
@@ -591,7 +591,7 @@ The app does not read the full contacts list. It stores only emergency contacts 
 • Profile information      : While the app is in use; until you delete it
 • Fake call avatar         : Until you delete it or clear app data
 • Emergency contacts       : Only contacts you select or enter; until you delete them
-• Location data            : Held only in device memory while the Map screen is open; cleared when you leave the screen and never persisted
+• Location data            : Held only in device memory while the Map screen or the screen after the emergency call is open; cleared when you leave the screen and never persisted. If you send the text, the location link reaches the person you chose through your own messaging app and carrier
 • Map tiles                : In an app-private local cache for the provider's HTTP cache lifetime, or seven days when no usable directive is supplied. The cache is limited to 128 MiB; expired/corrupt tiles are purged at startup and all tiles are removed when app data is cleared
 • Consent logs             : While the app is in use; until device data deletion
 • Subscription data        : Processed by RevenueCat/Google Play under their own retention policies for verification; not additionally stored by the developer

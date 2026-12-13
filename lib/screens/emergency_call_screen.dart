@@ -12,6 +12,7 @@ import 'package:wakelock_plus/wakelock_plus.dart';
 
 import '../core/app_colors.dart';
 import '../core/widgets/dispatch_outcome_list.dart';
+import '../core/widgets/emergency_follow_up_actions.dart';
 import '../core/services/android_intent_service.dart';
 import '../core/services/call_service.dart';
 import '../core/services/dispatch_outcome.dart';
@@ -433,6 +434,10 @@ class _EmergencyCallScreenState extends State<EmergencyCallScreen>
                         presentation: callPresentation,
                       ),
                       ...DispatchOutcomeList.build(widget.dispatchLedger),
+                      EmergencyFollowUpActions(
+                        primaryName: widget.name,
+                        primaryPhone: widget.phone,
+                      ),
                     ],
                   ),
                 ),

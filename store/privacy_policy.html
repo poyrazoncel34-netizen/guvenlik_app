@@ -77,7 +77,7 @@
 <body>
     <div class="container">
         <h1>KoruBeni Gizlilik Politikası</h1>
-        <p class="subtitle">Son güncelleme: 11 Ekim 2026 &mdash; Sürüm 3.5.0</p>
+        <p class="subtitle">Son güncelleme: 13 Aralık 2026 &mdash; Sürüm 3.6.0</p>
 
         <div style="background:#fde8e8; border:2px solid #e53e3e; border-radius:10px; padding:16px 20px; margin-bottom:24px;">
             <strong style="color:#c53030; font-size:15px;">&#9888;&#65039; ÖNEMLİ UYARI</strong><br>
@@ -99,7 +99,7 @@
 
         <h3 style="font-size:16px; margin-top:16px; margin-bottom:8px;">b) Otomatik Toplanan Veriler</h3>
         <ul>
-            <li><strong>Konum verileri:</strong> Yalnızca kullanıcı Harita ekranını açtığında, o ekran açık kaldığı sürece</li>
+            <li><strong>Konum verileri:</strong> Kullanıcı Harita ekranını açtığında, o ekran açık kaldığı sürece; ve acil arama sonrasındaki ekranda, kullanıcının göndereceği mesaja konum bağlantısı eklemek için (yalnızca konum rızası ve izni varsa)</li>
             <li><strong>Cihaz üzerinde tutulan teknik durum bilgisi:</strong> Uygulama içi çalışma için geçici durum verileri</li>
             <li><strong>Harita karo cache'i:</strong> Varsayılan OpenStreetMap karoları ve z/x/y, sona erme zamanı, ETag/Last-Modified gibi doğrulama metası uygulamaya özel yerel alanda tutulabilir</li>
         </ul>
@@ -123,7 +123,7 @@
         </ul>
 
         <div class="highlight">
-            <strong>Önemli:</strong> Konum verileriniz yalnızca Harita ekranı açıkken işlenir. Panik, Kontrol Noktası ve Güvenli Yürüyüş konum kullanmaz ve konum paylaşmaz. Arka planda konum takibi yapılmaz.
+            <strong>Önemli:</strong> Konum verileriniz yalnızca Harita ekranı veya acil arama sonrasındaki ekran açıkken işlenir. Acil arama sonrasında konum bağlantısı, sizin kendi mesaj uygulamanızda açılan bir mesaja eklenir ve yalnızca siz Gönder&#39;e basarsanız gider; uygulama konumu kendisi iletmez. Panik arama akışı, Kontrol Noktası ve Güvenli Yürüyüş konumu kendiliğinden kullanmaz ve paylaşmaz. Arka planda konum takibi yapılmaz.
         </div>
 
         <h2>3. Veri Paylaşımı</h2>
@@ -146,7 +146,7 @@
         <h2>5. Veri Saklama Süresi</h2>
         <ul>
             <li>Profil bilgileri: Kullanıcı silene kadar cihazda kalır</li>
-            <li>Konum verileri: Paylaşım süresi olduğunda uygulama içinde aktif kullanılmaz</li>
+            <li>Konum verileri: Yalnızca Harita ekranı veya acil arama sonrasındaki ekran açıkken cihaz belleğinde geçici olarak tutulur; ekrandan çıkıldığında silinir ve kalıcı olarak saklanmaz. Kullanıcı mesajı gönderirse konum bağlantısı, Kullanıcının seçtiği kişiye Kullanıcının kendi mesaj uygulaması ve operatörü üzerinden iletilir.</li>
             <li>Harita karoları: Uygulamaya özel yerel cache'te sağlayıcının HTTP cache talimatı süresince; kullanılabilir talimat yoksa yedi gün tutulur. Cache 128 MiB ile sınırlıdır; süresi dolan/bozuk karolar başlangıçta, bütün cache uygulama verisi silme veya uninstall ile temizlenir.</li>
             <li>Acil durum kişileri: Kullanıcı silene kadar cihazda kalır</li>
             <li>Aktif safety session hedefi: Confirmed cancel/reset'e veya terminal sonrasında actionable fallback sona erene kadar device-protected app alanında tutulur. Fallback erişimi action, dismiss veya en geç 24 saatlik mantıksal TTL sonunda biter; cihaz kapalıysa fiziksel kayıt sonraki açılış/uzlaştırmada temizlenir. Bildirim/PendingIntent telefon numarasını taşımaz.</li>
@@ -228,7 +228,7 @@
             <tr>
                 <td style="border:1px solid #ddd; padding:8px;">Konum</td>
                 <td style="border:1px solid #ddd; padding:8px;">GPS koordinatları</td>
-                <td style="border:1px solid #ddd; padding:8px;">Acil durum konum durumu</td>
+                <td style="border:1px solid #ddd; padding:8px;">Harita ekranında kendi konumunu göstermek; acil arama sonrası kullanıcının göndereceği mesaja konum bağlantısı eklemek</td>
                 <td style="border:1px solid #ddd; padding:8px;">Açık rıza</td>
             </tr>
             <tr>
@@ -295,7 +295,7 @@
         </div>
 
         <footer>
-            <p>&copy; 2026 KoruBeni -- Poyraz Öncel. Tüm hakları saklıdır. | KVKK Sürüm 3.5.0</p>
+            <p>&copy; 2026 KoruBeni -- Poyraz Öncel. Tüm hakları saklıdır. | KVKK Sürüm 3.6.0</p>
             <p style="margin-top: 8px;">
                 <a href="https://poyrazoncel34-netizen.github.io/guvenlik_app/aydinlatma">Aydınlatma Metni (KVKK)</a>
                 &nbsp;|&nbsp;

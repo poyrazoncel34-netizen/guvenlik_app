@@ -9,6 +9,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:provider/provider.dart';
 import '../core/app_colors.dart';
+import '../core/services/android_intent_service.dart';
 import '../core/services/connectivity_service.dart';
 import '../core/services/consent_gate_service.dart';
 import '../core/services/subscription_access_state.dart';
@@ -235,7 +236,8 @@ class _HomePageState extends State<HomePage> with TickerProviderStateMixin {
                         onFixCallPermission: _requestCallPhonePermission,
                         onFixBackground: () => BackgroundProtectionFix.open(
                           context,
-                          readiness: EmergencyReadinessService.instance.lastState,
+                          readiness:
+                              EmergencyReadinessService.instance.lastState,
                         ),
                         onFixLocation: _requestLocationPermission,
                         onFixContacts: _requestContactsPermission,
@@ -1126,6 +1128,23 @@ class _HomePageState extends State<HomePage> with TickerProviderStateMixin {
                     fontSize: 13,
                     color: AppColors.textSecondary,
                     height: 1.4,
+                  ),
+                ),
+                // The tip says "call 112"; this puts 112 one tap away. Opens
+                // the dialer with the number typed in, the user presses call.
+                TextButton.icon(
+                  key: const Key('home_call_112'),
+                  onPressed: () => unawaited(
+                    AndroidIntentService.openEmergencyServicesDialer(),
+                  ),
+                  icon: const Icon(
+                    Icons.local_phone_rounded,
+                    size: IconSizes.listItem,
+                  ),
+                  label: Text('emergency_services_call_button'.tr()),
+                  style: TextButton.styleFrom(
+                    foregroundColor: AppColors.emergency,
+                    padding: EdgeInsets.zero,
                   ),
                 ),
               ],

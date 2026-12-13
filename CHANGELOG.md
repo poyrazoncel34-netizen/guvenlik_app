@@ -31,6 +31,9 @@ Surumleme: `pubspec.yaml` 1.0.0+1'de SABITTIR; gercek `versionCode`
   cikissiz bir hata ekraninda kalmiyor; ayni kurtarma ekrani aciliyor.
 
 ### Degisti
+- Tanitim ekranlari: ikinci sayfa artik "Sevdigin biri icin" diyor ve
+  panik aramasinin normal telefon hattindan gittigini, internet gerektirmedigini
+  anlatiyor. Ilk sayfaya "Hesap yok, e-posta yok. Hemen basla." satiri eklendi.
 - Yasal metinlerdeki konum aciklamalari uygulamanin gercek davranisiyla
   eslestirildi. Uygulamada "konum oturumu" diye bir ozellik yok: konum yalnizca
   Harita ekrani acikken, kendi konumunuzu haritada gostermek icin okunuyor.

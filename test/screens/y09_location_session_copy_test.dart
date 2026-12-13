@@ -1,6 +1,9 @@
 // Y-09 / LR-1: KoruBeni has no "location session" (konum oturumu). Location is
-// read only while the Map screen is open, and Panic, Check-In and Safe Walk do
-// not use it -- measured, not assumed:
+// read only while the Map screen, or the screen after the emergency call, is
+// open, and Panic, Check-In and Safe Walk do not use it by themselves. Since
+// 2026-12-13 the post-call screen may add a location link to a text the user
+// sends from their own messaging app (KVKK 3.6.0); the dispatch itself still
+// never reads location -- measured, not assumed:
 //
 //   * source: the only caller of getCurrentLocation() is map_page.dart, and
 //     LocationConsentGate (the one gate that may acquire a position) is called
@@ -39,7 +42,9 @@ void main() {
   ]) {
     test('$locale: no copy the app shows describes a location session', () {
       final catalogue =
-          jsonDecode(File('assets/translations/$locale.json').readAsStringSync())
+          jsonDecode(
+                File('assets/translations/$locale.json').readAsStringSync(),
+              )
               as Map<String, dynamic>;
       final offending = <String>[
         for (final entry in catalogue.entries)
@@ -53,9 +58,12 @@ void main() {
     });
   }
 
-  test('the exemption list is empty -- nothing is still awaiting a rewrite', () {
-    expect(_legalReviewRequired, isEmpty);
-  });
+  test(
+    'the exemption list is empty -- nothing is still awaiting a rewrite',
+    () {
+      expect(_legalReviewRequired, isEmpty);
+    },
+  );
 
   test('the legal source of truth no longer names a location session', () {
     final legal = File('lib/constants/legal_texts.dart').readAsStringSync();
@@ -80,18 +88,21 @@ void main() {
     // SAY that the safety flows do not use location, not merely avoid saying
     // they do. Without this, deleting the sentence would pass every assertion
     // above.
-    final tr = jsonDecode(
-      File('assets/translations/tr-TR.json').readAsStringSync(),
-    ) as Map<String, dynamic>;
-    final en = jsonDecode(
-      File('assets/translations/en-US.json').readAsStringSync(),
-    ) as Map<String, dynamic>;
+    final tr =
+        jsonDecode(File('assets/translations/tr-TR.json').readAsStringSync())
+            as Map<String, dynamic>;
+    final en =
+        jsonDecode(File('assets/translations/en-US.json').readAsStringSync())
+            as Map<String, dynamic>;
 
-    expect(tr['detail_privacy_body_3'], contains('konum kullanmaz'));
+    expect(
+      tr['detail_privacy_body_3'],
+      contains('konumu kendiliğinden kullanmaz'),
+    );
     expect(en['detail_privacy_body_3'], contains('do not use location'));
     expect(
       tr['legal_consent_location_sub'],
-      allOf(contains('Harita'), contains('konum kullanmaz')),
+      allOf(contains('Harita'), contains('konumu kendiliğinden kullanmaz')),
     );
     expect(
       en['legal_consent_location_sub'],

@@ -77,9 +77,16 @@ void main() {
         final source = entity.readAsStringSync();
         if (source.contains('toStringAsFixed')) decimalSites.add(entity.path);
       }
+      decimalSites.sort();
       expect(
         decimalSites,
-        <String>['lib/screens/map_page.dart'],
+        <String>[
+          // The maps link in the help text the user sends after an emergency
+          // call: a URL query, so the dot is required by the URL, not a locale
+          // choice.
+          'lib/core/services/contact_message_service.dart',
+          'lib/screens/map_page.dart',
+        ],
         reason:
             'Latitude/longitude are conventionally dot-separated and are a '
             'technical readout, not a localized quantity. A NEW decimal site '

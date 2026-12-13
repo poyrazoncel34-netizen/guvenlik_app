@@ -305,6 +305,41 @@ void main() {
       );
     });
 
+    test('in-app copy never sells the panic flow as Pro', () {
+      for (final path in [
+        'assets/translations/tr-TR.json',
+        'assets/translations/en-US.json',
+      ]) {
+        final text = File(path).readAsStringSync().toLowerCase();
+        expect(
+          text,
+          isNot(contains('panik akışı korubeni pro ile açılır')),
+          reason: '$path: panic is free; onboarding must not call it Pro',
+        );
+        expect(
+          text,
+          isNot(contains('panic flow is unlocked with korubeni pro')),
+          reason: '$path: panic is free; onboarding must not call it Pro',
+        );
+      }
+    });
+
+    test('store screenshot README flags the Pro-era panic capture', () {
+      final readme = File('store/screenshots/README.md').readAsStringSync();
+      final shot = File(
+        'store/screenshots/android/final/01_home_locked_panic.png',
+      );
+      if (shot.existsSync()) {
+        expect(
+          readme,
+          contains('Reshoot required before the next upload'),
+          reason:
+              'The first upload screenshot still shows the Pro-locked SOS '
+              'button; keep the reshoot warning until it is replaced.',
+        );
+      }
+    });
+
     test('FeatureAccessMatrix keeps panic, contacts and siren free', () {
       expect(FeatureAccessMatrix.entries[PremiumFeature.panic]!.isFree, isTrue);
       expect(
@@ -473,12 +508,12 @@ void main() {
     );
 
     test('canonical legal text versions stay pinned', () {
-      expect(LegalTexts.termsVersion, '4.1.0');
-      expect(LegalTexts.kvkkVersion, '3.5.0');
+      expect(LegalTexts.termsVersion, '4.2.0');
+      expect(LegalTexts.kvkkVersion, '3.6.0');
       // Terms date is unchanged (content unchanged); KVKK/privacy carry their
       // own revision date after the first-responder claim removal.
-      expect(LegalTexts.lastUpdated, '11 Ekim 2026');
-      expect(LegalTexts.lastUpdatedKvkk, '11 Ekim 2026');
+      expect(LegalTexts.lastUpdated, '13 Aralık 2026');
+      expect(LegalTexts.lastUpdatedKvkk, '13 Aralık 2026');
 
       final disclosure = File('store/aydinlatma_metni.html').readAsStringSync();
       final publishedDisclosure = File(
@@ -490,12 +525,12 @@ void main() {
       final consentScreen = File(
         'lib/screens/legal/unified_consent_screen.dart',
       ).readAsStringSync();
-      expect(disclosure, contains('Sürüm 3.5.0'));
-      expect(disclosure, contains('11 Ekim 2026'));
-      expect(publishedDisclosure, contains('Sürüm 3.5.0'));
+      expect(disclosure, contains('Sürüm 3.6.0'));
+      expect(disclosure, contains('13 Aralık 2026'));
+      expect(publishedDisclosure, contains('Sürüm 3.6.0'));
       expect(disclosureScreen, contains('LegalTexts.lastUpdatedKvkk'));
       expect(consentScreen, contains('LegalTexts.lastUpdatedKvkk'));
-      expect(publishedDisclosure, contains('11 Ekim 2026'));
+      expect(publishedDisclosure, contains('13 Aralık 2026'));
     });
   });
 }

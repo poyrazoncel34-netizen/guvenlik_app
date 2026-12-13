@@ -3,6 +3,8 @@ import 'dart:io';
 import 'package:flutter/services.dart';
 import 'package:url_launcher/url_launcher.dart';
 
+import '../constants/app_constants.dart';
+
 class AndroidIntentService {
   AndroidIntentService._();
 
@@ -118,6 +120,22 @@ class AndroidIntentService {
     final uri = Uri(scheme: 'tel', path: normalized);
     try {
       return await launchUrl(uri, mode: LaunchMode.externalApplication);
+    } catch (_) {
+      return false;
+    }
+  }
+
+  /// Opens the dialer with the public emergency number typed in. The user
+  /// presses call; nothing is dialled by itself. Kept apart from
+  /// [openDialer] on purpose: that path validates a personal contact number
+  /// (7-15 digits) and must keep rejecting short codes, and no automatic
+  /// emergency flow may ever target this number (SPEC 0, K1/K2).
+  static Future<bool> openEmergencyServicesDialer() async {
+    try {
+      return await launchUrl(
+        Uri(scheme: 'tel', path: AppConstants.emergencyServicesNumber),
+        mode: LaunchMode.externalApplication,
+      );
     } catch (_) {
       return false;
     }
