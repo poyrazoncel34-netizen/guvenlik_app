@@ -271,6 +271,13 @@
             <action android:name="android.intent.action.DIAL" />
             <data android:scheme="tel" />
         </intent>
+        <!-- The user-sent location text after a panic: opens the messaging
+             app with the text filled in; the user presses Send. No SMS
+             permission, nothing is sent by the app itself. -->
+        <intent>
+            <action android:name="android.intent.action.VIEW" />
+            <data android:scheme="sms" />
+        </intent>
 
     </queries>
 </manifest>
