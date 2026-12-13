@@ -16,6 +16,7 @@ import 'package:flutter/services.dart';
 import '../../core/app_colors.dart';
 import '../../core/services/native_contact_picker_service.dart';
 import '../../core/services/onboarding_contact_gate_service.dart';
+import '../../core/widgets/tell_contact_button.dart';
 import '../../core/utils/emergency_number_validator.dart';
 import '../../widgets/emergency_contact_consent_dialog.dart';
 
@@ -117,6 +118,7 @@ class _OnboardingContactStepState extends State<OnboardingContactStep>
   String? _phoneErrorKey;
   String? _failureKey;
   String _savedName = '';
+  String _savedPhone = '';
 
   @override
   void initState() {
@@ -240,8 +242,11 @@ class _OnboardingContactStepState extends State<OnboardingContactStep>
     final hasContact = await OnboardingContactGateService.hasCallableContact();
     final needsConsent = OnboardingContactGateService.needsContactDataConsent();
     var savedName = '';
+    var savedPhone = '';
     if (hasContact) {
       savedName = await OnboardingContactGateService.primaryContactName() ?? '';
+      savedPhone =
+          await OnboardingContactGateService.primaryContactPhone() ?? '';
     }
     if (!mounted) return;
     setState(() {
@@ -249,6 +254,7 @@ class _OnboardingContactStepState extends State<OnboardingContactStep>
       _hasContact = hasContact;
       _needsConsent = needsConsent;
       _savedName = savedName;
+      _savedPhone = savedPhone;
     });
     widget.onGateChanged(hasContact);
   }
@@ -528,6 +534,8 @@ class _OnboardingContactStepState extends State<OnboardingContactStep>
                   namedArgs: {'name': _savedName},
                 ),
         ),
+        const SizedBox(height: 12),
+        TellContactButton(contactName: _savedName, contactPhone: _savedPhone),
         const SizedBox(height: 12),
         TextButton(
           onPressed: _startOver,

@@ -17,6 +17,8 @@ import '../presentation/providers/home_provider.dart';
 import '../widgets/emergency_contact_consent_dialog.dart';
 import '../core/widgets/escape_dismissible.dart';
 import '../core/widgets/responsive_contacts_header.dart';
+import '../core/widgets/sheet_drag_handle.dart';
+import '../core/widgets/tell_contact_button.dart';
 import '../core/design_tokens.dart';
 
 const int _manualContactPhoneInputLimit = 32;
@@ -356,14 +358,7 @@ class _ContactsPageState extends State<ContactsPage> {
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
-              Container(
-                width: 40,
-                height: 4,
-                decoration: BoxDecoration(
-                  color: AppColors.border,
-                  borderRadius: BorderRadius.circular(2),
-                ),
-              ),
+              const SheetDragHandle(),
               const SizedBox(height: 24),
               Container(
                 width: 80,
@@ -461,6 +456,11 @@ class _ContactsPageState extends State<ContactsPage> {
                     ),
                   ),
                 ),
+              ),
+              const SizedBox(height: 12),
+              TellContactButton(
+                contactName: contact.name,
+                contactPhone: contact.phone,
               ),
               const SizedBox(height: 8),
               SizedBox(
@@ -767,14 +767,7 @@ class _ContactsPageState extends State<ContactsPage> {
               child: Column(
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  Container(
-                    width: 40,
-                    height: 4,
-                    decoration: BoxDecoration(
-                      color: AppColors.border,
-                      borderRadius: BorderRadius.circular(2),
-                    ),
-                  ),
+                  const SheetDragHandle(),
                   const SizedBox(height: 24),
                   Container(
                     width: 70,
@@ -1073,14 +1066,7 @@ class _ContactsPageState extends State<ContactsPage> {
               child: Column(
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  Container(
-                    width: 40,
-                    height: 4,
-                    decoration: BoxDecoration(
-                      color: AppColors.border,
-                      borderRadius: BorderRadius.circular(2),
-                    ),
-                  ),
+                  const SheetDragHandle(),
                   const SizedBox(height: 18),
                   Text(
                     "contacts_select_emergency_btn".tr(),
