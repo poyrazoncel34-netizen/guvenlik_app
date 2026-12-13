@@ -13,8 +13,8 @@ import '../services/help_message_builder.dart';
 typedef ComposerOpener = Future<bool> Function(String number, String body);
 
 /// What the user can do right after the call step: send their location to
-/// the contact in a text they send themselves, and reach the other saved
-/// contacts.
+/// the contact in a text they send themselves, reach the other saved contacts,
+/// and open the dialer with 112 typed in.
 ///
 /// Nothing here runs by itself. Each button opens another app (messaging or
 /// dialer) where the user presses Send or Call. The panic dispatch has already
@@ -28,6 +28,7 @@ class EmergencyFollowUpActions extends StatefulWidget {
     this.contactsLoader,
     this.composerOpener,
     this.dialerOpener,
+    this.emergencyDialerOpener,
     this.clock,
   });
 
@@ -42,6 +43,8 @@ class EmergencyFollowUpActions extends StatefulWidget {
   final ComposerOpener? composerOpener;
   @visibleForTesting
   final Future<bool> Function(String number)? dialerOpener;
+  @visibleForTesting
+  final Future<bool> Function()? emergencyDialerOpener;
   @visibleForTesting
   final DateTime Function()? clock;
 
@@ -222,6 +225,33 @@ class _EmergencyFollowUpActionsState extends State<EmergencyFollowUpActions> {
               ),
             ),
           for (final contact in _others) _otherContactRow(contact),
+          const SizedBox(height: Spacing.xs),
+          OutlinedButton.icon(
+            key: const Key('followup_call_112'),
+            onPressed: () => unawaited(
+              (widget.emergencyDialerOpener ??
+                  AndroidIntentService.openEmergencyServicesDialer)(),
+            ),
+            icon: const Icon(Icons.local_phone_rounded, size: IconSizes.action),
+            label: Text('emergency_services_call_button'.tr()),
+            style: OutlinedButton.styleFrom(
+              foregroundColor: Colors.white,
+              side: const BorderSide(color: AppColors.emergency),
+              padding: const EdgeInsets.symmetric(vertical: Spacing.sm),
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(Radii.md),
+              ),
+            ),
+          ),
+          const SizedBox(height: Spacing.xxs),
+          Text(
+            'emergency_services_call_hint'.tr(),
+            style: const TextStyle(
+              color: Colors.white54,
+              fontSize: TypeScale.caption,
+              height: 1.4,
+            ),
+          ),
         ],
       ),
     );

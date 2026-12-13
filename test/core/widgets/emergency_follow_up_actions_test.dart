@@ -52,6 +52,7 @@ void main() {
     List<EmergencyContact> contacts = const [],
     ComposerOpener? composer,
     Future<bool> Function(String)? dialer,
+    Future<bool> Function()? emergencyDialer,
   }) async {
     await tester.pumpWidget(
       EasyLocalization(
@@ -74,6 +75,7 @@ void main() {
                   contactsLoader: () async => contacts,
                   composerOpener: composer ?? (_, _) async => true,
                   dialerOpener: dialer ?? (_) async => true,
+                  emergencyDialerOpener: emergencyDialer ?? () async => true,
                   clock: () => now,
                 ),
               ),
@@ -208,10 +210,27 @@ void main() {
     expect(texted, ['05324445566']);
   });
 
+  testWidgets('112 button only opens the dialer', (tester) async {
+    var opened = 0;
+    await pump(
+      tester,
+      inputs: _FakeInputs(),
+      emergencyDialer: () async {
+        opened++;
+        return true;
+      },
+    );
+    await tester.tap(find.byKey(const Key('followup_call_112')));
+    await tester.pumpAndSettle();
+    expect(opened, 1);
+    expect(find.text("112'yi ara"), findsOneWidget);
+  });
+
   testWidgets('a primary number that cannot be called offers no send button', (
     tester,
   ) async {
     await pump(tester, inputs: _FakeInputs(), phone: '');
     expect(find.byKey(const Key('followup_send_location')), findsNothing);
+    expect(find.byKey(const Key('followup_call_112')), findsOneWidget);
   });
 }

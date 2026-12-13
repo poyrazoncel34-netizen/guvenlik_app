@@ -580,6 +580,8 @@
   "emergency_followup_contact_fallback": "Your emergency contact",
   "emergency_followup_call_other": "Call {name}",
   "emergency_followup_message_other": "Text my location to {name}",
+  "emergency_services_call_button": "Call 112",
+  "emergency_services_call_hint": "The dialer opens with 112 typed in, and you start the call. KoruBeni is an independent application, not a government service.",
   "help_message_intro": "URGENT: I need help, please call me now.",
   "help_message_location": "My location ({time}): {link}",
   "help_message_location_untimed": "My location: {link}",

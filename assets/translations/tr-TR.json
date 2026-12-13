@@ -580,6 +580,8 @@
   "emergency_followup_contact_fallback": "Acil kişin",
   "emergency_followup_call_other": "{name} kişisini ara",
   "emergency_followup_message_other": "{name} kişisine konumumu gönder",
+  "emergency_services_call_button": "112'yi ara",
+  "emergency_services_call_hint": "Arama ekranı 112 yazılı açılır, aramayı sen başlatırsın. KoruBeni resmi bir kurum değildir, bağımsız bir uygulamadır.",
   "help_message_intro": "ACİL: Yardıma ihtiyacım var, lütfen beni hemen ara.",
   "help_message_location": "Konumum ({time}): {link}",
   "help_message_location_untimed": "Konumum: {link}",
