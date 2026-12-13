@@ -100,6 +100,9 @@ class _OnboardingScreenState extends State<OnboardingScreen>
       icon: Icons.vibration_rounded,
       title: 'onboarding_4_title'.tr(),
       body: 'onboarding_4_body'.tr(),
+      // The phone's own Emergency SOS works when this app is closed or killed;
+      // the two together cover more than either one.
+      footnote: 'onboarding_4_footnote'.tr(),
       color: AppColors.emergency,
     ),
     // Owner decision OD-2: the one Android capability a protected session
