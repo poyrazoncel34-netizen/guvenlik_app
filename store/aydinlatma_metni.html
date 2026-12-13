@@ -121,7 +121,7 @@
 <body>
     <div class="container">
         <h1>KoruBeni KVKK Aydınlatma Metni</h1>
-        <p class="subtitle">Sürüm 3.5.0 &nbsp;|&nbsp; Son güncelleme: 11 Ekim 2026 &nbsp;|&nbsp; 6698 Sayılı KVKK Md. 10 ve 10.03.2018 Tarihli Aydınlatma Tebliği Uyarınca</p>
+        <p class="subtitle">Sürüm 3.6.0 &nbsp;|&nbsp; Son güncelleme: 13 Aralık 2026 &nbsp;|&nbsp; 6698 Sayılı KVKK Md. 10 ve 10.03.2018 Tarihli Aydınlatma Tebliği Uyarınca</p>
 
         <div class="warning-box">
             <strong>⚠️ ÖNEMLİ UYARI</strong><br>
@@ -163,7 +163,7 @@
                 </tr>
                 <tr>
                     <td><strong>Konum verisi (GPS)</strong></td>
-                    <td>Harita ekranı açıkken kendi konumunuzu uygulama içinde haritada göstermek</td>
+                    <td>Harita ekranı açıkken kendi konumunuzu uygulama içinde haritada göstermek; acil arama sonrasında sizin göndereceğiniz mesaja konum bağlantısı eklemek (mesajı siz kendi mesaj uygulamanızdan gönderirsiniz)</td>
                     <td>Md. 5/1: İlgili kişinin açık rızası</td>
                 </tr>
                 <tr>
@@ -212,7 +212,7 @@
         <ul>
             <li><strong>Kullanıcı tarafından doğrudan girilmesi:</strong> Acil durum kişi bilgileri, PIN kodu, profil adı, isteğe bağlı sahte çağrı avatarı</li>
             <li><strong>Cihaz sensörleri:</strong> GPS konum verisi (yalnızca konum izni verildiğinde)</li>
-            <li><strong>Otomatik safety state:</strong> Kullanıcının arm ettiği session için minimal token, generation, deadline ve normalize hedef; konum otomatik mesajla gönderilmez</li>
+            <li><strong>Otomatik safety state:</strong> Kullanıcının arm ettiği session için minimal token, generation, deadline ve normalize hedef; konum otomatik mesajla gönderilmez; konum yalnızca siz acil arama sonrasında mesajı kendiniz gönderirseniz iletilir</li>
             <li><strong>Biyometrik okuyucu:</strong> Bu Android Play sürümünde kullanılmaz</li>
             <li><strong>Otomatik cihaz bilgisi:</strong> Cihaz tipi ve OS versiyonu (teknik uyumluluk amacıyla)</li>
         </ul>
@@ -233,7 +233,7 @@
 
         <h2>5. Kişisel Verilerin Saklanma Süreleri</h2>
         <ul>
-            <li><strong>Konum verisi:</strong> Acil durum paylaşımı sona erdiğinde cihaz belleğinden silinir; kalıcı olarak depolanmaz.</li>
+            <li><strong>Konum verisi:</strong> Yalnızca Harita ekranı veya acil arama sonrasındaki ekran açıkken cihaz belleğinde geçici olarak tutulur; ekrandan çıkıldığında silinir ve kalıcı olarak saklanmaz. Kullanıcı mesajı gönderirse konum bağlantısı, Kullanıcının seçtiği kişiye Kullanıcının kendi mesaj uygulaması ve operatörü üzerinden iletilir.</li>
             <li><strong>Harita karoları ve cache metası:</strong> Sağlayıcının HTTP cache talimatı süresince; kullanılabilir talimat yoksa yedi gün uygulamaya özel alanda tutulur. Cache 128 MiB ile sınırlıdır; süresi dolan/bozuk kayıtlar başlangıçta, bütün cache uygulama verisi silme veya uninstall ile temizlenir.</li>
             <li><strong>Acil durum kişileri (ad + telefon):</strong> Kullanıcı uygulamadan silene kadar uygulamaya özel cihaz içi güvenli depoda saklanır.</li>
             <li><strong>Aktif safety session hedefi:</strong> Confirmed cancel/reset'e veya terminal sonrasında actionable fallback sona erene kadar device-protected app alanında tutulur. Fallback için erişim action, dismiss veya en geç 24 saatlik mantıksal TTL sonunda sona erer. Cihaz TTL boyunca kapalıysa fiziksel kayıt sonraki açılış/uzlaştırmada temizlenir; bildirim metni ve PendingIntent telefon numarasını taşımaz.</li>
@@ -275,7 +275,7 @@
 
         <h2>10. Politika Değişiklikleri</h2>
         <p>Bu aydınlatma metninde yapılacak önemli değişiklikler uygulama içi bildirim aracılığıyla kullanıcılara duyurulur. Güncel metne bu sayfadan ulaşabilirsiniz.</p>
-        <p><strong>Son güncelleme:</strong> 11 Ekim 2026</p>
+        <p><strong>Son güncelleme:</strong> 13 Aralık 2026</p>
 
         <footer>
             <p>&copy; 2026 KoruBeni — Poyraz Öncel. Tüm hakları saklıdır.</p>

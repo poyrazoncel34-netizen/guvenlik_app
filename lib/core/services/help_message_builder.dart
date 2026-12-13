@@ -2,6 +2,7 @@ import 'package:battery_plus/battery_plus.dart';
 import 'package:geolocator/geolocator.dart';
 
 import 'contact_message_service.dart';
+import 'consent_gate_service.dart';
 import 'location_service.dart';
 
 /// A position worth putting in a help message, with how old it is.
@@ -99,12 +100,22 @@ abstract final class HelpMessageBuilder {
 /// Gathers what the help message needs. Never on the dispatch path: it runs
 /// after the call step, from a button or from the result screen opening.
 class HelpMessageInputs {
-  HelpMessageInputs({LocationService? locationService, Battery? battery})
-    : _locationService = locationService ?? LocationService(),
-      _battery = battery ?? Battery();
+  HelpMessageInputs({
+    LocationService? locationService,
+    Battery? battery,
+    bool Function()? locationConsent,
+  }) : _locationService = locationService ?? LocationService(),
+       _battery = battery ?? Battery(),
+       _locationConsent =
+           locationConsent ?? ConsentGateService.isLocationAllowed;
 
   final LocationService _locationService;
   final Battery _battery;
+
+  /// The in-app KVKK location consent. Withdrawing it does not revoke the OS
+  /// permission, so the OS permission alone is not enough: without this
+  /// consent no position is read and the text goes without one.
+  final bool Function() _locationConsent;
 
   /// The best position available. With [mayPrompt] false it never shows the
   /// permission dialog (used to fetch early, as soon as the result screen
@@ -112,6 +123,7 @@ class HelpMessageInputs {
   /// system prompt is the expected next step.
   Future<HelpMessageLocation?> location({required bool mayPrompt}) async {
     try {
+      if (!_locationConsent()) return null;
       if (!mayPrompt) {
         final permission = await _locationService.checkPermission();
         if (permission != LocationPermission.always &&

@@ -2,6 +2,8 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
+import 'package:guvenlik_app/core/services/location_service.dart';
+import 'package:geolocator/geolocator.dart';
 import 'package:guvenlik_app/core/services/help_message_builder.dart';
 
 /// Real translations, so the test fails if a key is missing or renamed.
@@ -128,4 +130,55 @@ void main() {
     final text = HelpMessageBuilder.build(tr: tr, now: now);
     expect(text, isNot(contains('SMS')));
   });
+
+  group('HelpMessageInputs location consent', () {
+    test('without the in-app location consent no position is read', () async {
+      final service = _CountingLocationService();
+      final inputs = HelpMessageInputs(
+        locationService: service,
+        locationConsent: () => false,
+      );
+      expect(await inputs.location(mayPrompt: false), isNull);
+      expect(await inputs.location(mayPrompt: true), isNull);
+      expect(service.permissionChecks, 0);
+      expect(service.reads, 0);
+    });
+
+    test(
+      'with consent the silent read still needs the OS permission',
+      () async {
+        final service = _CountingLocationService(
+          permission: LocationPermission.denied,
+        );
+        final inputs = HelpMessageInputs(
+          locationService: service,
+          locationConsent: () => true,
+        );
+        expect(await inputs.location(mayPrompt: false), isNull);
+        expect(service.permissionChecks, 1);
+        expect(service.reads, 0);
+      },
+    );
+  });
+}
+
+class _CountingLocationService extends LocationService {
+  _CountingLocationService({this.permission = LocationPermission.whileInUse})
+    : super.forTesting();
+
+  final LocationPermission permission;
+  int permissionChecks = 0;
+  int reads = 0;
+
+  @override
+  Future<LocationPermission> checkPermission() async {
+    permissionChecks++;
+    return permission;
+  }
+
+  @override
+  Future<LocationResult> getCurrentLocation({bool highAccuracy = true}) {
+    reads++;
+    throw StateError('must not read a position in this test');
+  }
 }
