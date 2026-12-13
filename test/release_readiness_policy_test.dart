@@ -305,6 +305,41 @@ void main() {
       );
     });
 
+    test('in-app copy never sells the panic flow as Pro', () {
+      for (final path in [
+        'assets/translations/tr-TR.json',
+        'assets/translations/en-US.json',
+      ]) {
+        final text = File(path).readAsStringSync().toLowerCase();
+        expect(
+          text,
+          isNot(contains('panik akışı korubeni pro ile açılır')),
+          reason: '$path: panic is free; onboarding must not call it Pro',
+        );
+        expect(
+          text,
+          isNot(contains('panic flow is unlocked with korubeni pro')),
+          reason: '$path: panic is free; onboarding must not call it Pro',
+        );
+      }
+    });
+
+    test('store screenshot README flags the Pro-era panic capture', () {
+      final readme = File('store/screenshots/README.md').readAsStringSync();
+      final shot = File(
+        'store/screenshots/android/final/01_home_locked_panic.png',
+      );
+      if (shot.existsSync()) {
+        expect(
+          readme,
+          contains('Reshoot required before the next upload'),
+          reason:
+              'The first upload screenshot still shows the Pro-locked SOS '
+              'button; keep the reshoot warning until it is replaced.',
+        );
+      }
+    });
+
     test('FeatureAccessMatrix keeps panic, contacts and siren free', () {
       expect(FeatureAccessMatrix.entries[PremiumFeature.panic]!.isFree, isTrue);
       expect(

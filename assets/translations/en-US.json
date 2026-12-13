@@ -927,7 +927,7 @@
   "premium_feature_volume_trigger": "Volume trigger (app open)",
   "home_ready_title": "Complete the essentials",
   "onboarding_4_title": "What the panic button does and does not do",
-  "onboarding_4_body": "Press and hold to start a countdown; you can cancel it with your PIN before it ends. If it expires, a call attempt starts for your primary contact. After the call step it offers to text your location to your emergency contact; you send the text, the app never sends it by itself. 112 is not dialled automatically. In a real emergency you must call 112 yourself. The panic flow is unlocked with KoruBeni Pro.",
+  "onboarding_4_body": "Press and hold to start a countdown; you can cancel it with your PIN before it ends. If it expires, a call attempt starts for your primary contact. After the call step it offers to text your location to your emergency contact; you send the text, the app never sends it by itself. 112 is not dialled automatically. In a real emergency you must call 112 yourself. The panic button is free for everyone.",
   "device_security_warning_title": "Security Warning",
   "device_security_warning_body": "This device appears to be rooted or jailbroken. Sensitive data may be at risk. Are you sure you want to continue?",
   "btn_continue": "Continue",

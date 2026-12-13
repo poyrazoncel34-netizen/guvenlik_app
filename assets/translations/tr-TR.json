@@ -927,7 +927,7 @@
   "premium_feature_volume_trigger": "Ses tuşu tetikleyici (uygulama açıkken)",
   "home_ready_title": "Temel kurulumu tamamlayın",
   "onboarding_4_title": "Panik butonu ne yapar, ne yapmaz",
-  "onboarding_4_body": "Basılı tuttuğunda geri sayım başlar; süre dolmadan PIN'inle iptal edebilirsin. Süre dolarsa birincil kişin için arama akışı başlar. Arama adımından sonra konumunu acil kişine mesajla göndermeyi önerir; mesajı sen gönderirsin, uygulama kendiliğinden göndermez. 112 kendiliğinden aranmaz. Gerçek bir acil durumda 112'yi kendin aramalısın. Panik akışı KoruBeni Pro ile açılır.",
+  "onboarding_4_body": "Basılı tuttuğunda geri sayım başlar; süre dolmadan PIN'inle iptal edebilirsin. Süre dolarsa birincil kişin için arama akışı başlar. Arama adımından sonra konumunu acil kişine mesajla göndermeyi önerir; mesajı sen gönderirsin, uygulama kendiliğinden göndermez. 112 kendiliğinden aranmaz. Gerçek bir acil durumda 112'yi kendin aramalısın. Panik butonu herkes için ücretsizdir.",
   "device_security_warning_title": "Güvenlik Uyarısı",
   "device_security_warning_body": "Bu cihaz root'lu veya jailbreak'li görünüyor. Hassas veriler risk altında olabilir. Devam etmek istediğinizden emin misiniz?",
   "btn_continue": "Devam Et",

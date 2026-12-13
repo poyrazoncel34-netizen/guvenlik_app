@@ -40,7 +40,7 @@ SHOTS = [
     Shot(
         "01_home_locked_panic.png",
         "01_panik_sos.png",
-        "KORUBENI PRO",
+        "HERKES İÇİN ÜCRETSİZ",
         "Panik/SOS akışını hazır tut",
         "Uzun bas, geri sayımda PIN ile iptal et.",
         RED,
